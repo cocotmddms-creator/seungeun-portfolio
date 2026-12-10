@@ -77,12 +77,20 @@
   });
   let slideDirection=0;
   try{slideDirection=Number(sessionStorage.getItem('project-slide'))||0;sessionStorage.removeItem('project-slide');}catch{}
-  const nativeSlide=typeof document.startViewTransition==='function'&&'CSSViewTransitionRule' in window;
-  const setSlideDirection=direction=>{
-    document.documentElement.style.setProperty('--project-slide-in',`${direction*100}%`);
-    document.documentElement.style.setProperty('--project-slide-out',`${-direction*100}%`);
-  };
-  setSlideDirection(slideDirection||1);
+  let slideFrame=null;
+  try{slideFrame=JSON.parse(sessionStorage.getItem('project-slide-frame'));sessionStorage.removeItem('project-slide-frame');}catch{}
+  function captureProjectFrame(){
+    const video=document.querySelector('.hero video,#detail-preview');
+    if(!video)return null;
+    if(video.readyState<2)return video.poster||null;
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.min(1280,video.videoWidth);
+      canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
+      canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL('image/jpeg',.85);
+    }catch{return video.poster||null;}
+  }
   const entranceTargets=new WeakSet(),entranceVisible=new WeakMap();
   const textSelector='.section-head,.section-heading,.case-copy';
   const visualSelector='.motion-shell,.comparison-frame,.comparison,.case-images,.pair,.source-grid,.fx-process-grid,.roto-process-pair,.aov-gallery,.layer-stage,.clock-model-frame,.inspect';
@@ -151,7 +159,19 @@
       media.getAnimations().forEach(animation=>animation.cancel());
       const direction=slideDirection;slideDirection=0;
       try{sessionStorage.removeItem('project-slide');}catch{}
-      if(!direction||!nativeSlide)media.animate(direction?[{transform:`translateX(${direction*100}%)`},{transform:'translateX(0)'}]:[{opacity:0},{opacity:1}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)'});
+      if(direction){
+        fitOverview();
+        hero.querySelectorAll('.project-slide-frame').forEach(frame=>frame.remove());
+        if(slideFrame){
+          const previous=document.createElement('img');
+          previous.className='project-slide-frame';previous.alt='';previous.src=slideFrame;
+          hero.append(previous);
+          previous.animate([{transform:'translateX(0)'},{transform:`translateX(${-direction*100}%)`}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).finished.finally(()=>previous.remove());
+        }
+        media.animate([{transform:`translateX(${direction*100}%)`},{transform:'translateX(0)'}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)'});
+        slideFrame=null;
+        try{sessionStorage.removeItem('project-slide-frame');}catch{}
+      }else media.animate([{opacity:0},{opacity:1}],{duration:620,easing:'ease-out'});
     }
   }
   window.DetailOverview={refresh:scheduleOverview,enter:()=>requestAnimationFrame(enterProject)};
@@ -170,24 +190,10 @@
     const direction=link.classList.contains('project-arrow-previous')?-1:1;
     slideDirection=direction;
     try{sessionStorage.setItem('project-slide',String(direction));}catch{}
-    setSlideDirection(direction);
-    if(nativeSlide){
-      const destination=new URL(link.href);
-      const sameDocument=destination.pathname===location.pathname&&destination.search===location.search;
-      if(sameDocument){
-        const transition=document.startViewTransition(async()=>{
-          await new Promise(resolve=>{
-            window.addEventListener('hashchange',resolve,{once:true});
-            location.assign(link.href);
-          });
-        });
-        transition.finished.finally(()=>{leaving=false;});
-      }else location.assign(link.href);
-      return;
-    }
-    const media=document.querySelector('.hero video,.detail-hero #detail-play');
-    const animations=[intro?.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:280,fill:'forwards'}),media?.animate([{transform:'translateX(0)'},{transform:`translateX(${-direction*100}%)`}],{duration:280,easing:'ease-in',fill:'forwards'})];
-    Promise.all(animations.filter(Boolean).map(animation=>animation.finished.catch(()=>{}))).then(()=>{location.assign(link.href);leaving=false;});
+    slideFrame=captureProjectFrame();
+    try{if(slideFrame)sessionStorage.setItem('project-slide-frame',JSON.stringify(slideFrame));}catch{}
+    location.assign(link.href);
+    leaving=false;
   },true);
   window.addEventListener('pageshow',event=>{leaving=false;if(event.persisted)enterProject();});
   let fitFrame=0;

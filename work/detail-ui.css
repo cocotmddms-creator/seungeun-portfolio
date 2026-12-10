@@ -183,13 +183,5 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 .fx-process-grid video{display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:16/9;object-fit:contain;background:#000}
 @media(prefers-reduced-motion:reduce){.detail-stage *{scroll-behavior:auto}}
 
-@view-transition{navigation:auto}
-:root{view-transition-name:none}
-.detail-document .hero video,body[data-view=detail] #detail-preview{view-transition-name:project-media}
-::view-transition-group(project-media){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.36,1);overflow:clip}
-::view-transition-image-pair(project-media){isolation:isolate}
-::view-transition-old(project-media){animation:project-media-out 620ms cubic-bezier(.22,1,.36,1) both;mix-blend-mode:normal}
-::view-transition-new(project-media){animation:project-media-in 620ms cubic-bezier(.22,1,.36,1) both;mix-blend-mode:normal}
-@keyframes project-media-out{from{transform:translateX(0)}to{transform:translateX(var(--project-slide-out,-100%))}}
-@keyframes project-media-in{from{transform:translateX(var(--project-slide-in,100%))}to{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){::view-transition-group(project-media),::view-transition-old(project-media),::view-transition-new(project-media){animation:none}}
+/* Carry the outgoing video frame across routes so both panels move together. */
+.project-slide-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;background:#000;z-index:2;pointer-events:none}
