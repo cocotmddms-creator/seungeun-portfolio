@@ -51,7 +51,7 @@ function readRoute(){
  return {view:path==='contact'?'about':path==='about'?'about':'home',index:selected};
 }
 function navigate(view,index=selected,{push=true,restore=false}={}){
- if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}`);return;}
+ if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=43`);return;}
  if(currentView==='detail')detailScroll.set(detailIndex,window.scrollY);
  if(currentView===view&&(view!=='detail'||detailIndex===index))return;
  stopComparison();comparisonToken++;secondComparison?.reset();
@@ -174,14 +174,13 @@ function updateCopy(){
    $('#stage-label').hidden=pairs.length<=1;
    $('#comparison-stage').innerHTML=pairs.map((p,i)=>`<option value="${i}">${pairLabel(p)}</option>`).join('');$('#comparison-stage').value=String(comparisonIndex);
    $('#comparison-before-label').textContent=detailIndex===2?t().original:pairLabel(pairs[comparisonIndex]);
-   $('#comparison-hint').textContent=detailIndex===3?t().rotoNote:t().compareHint;
   }
   $('#matte-breakdown-play').setAttribute('aria-label',`${t().categories[0]} · ${t().breakdown} · ${t().play}`);
   const previous=(detailIndex+projects.length-1)%projects.length,next=(detailIndex+1)%projects.length;
   $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
   for(const [id,index] of [['previous-project',previous],['next-project',next]]){
     const project=projects[index].id;
-    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}`:`?lang=${language}#work/${project}`;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=43`:`?lang=${language}&v=43#work/${project}`;
   }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;

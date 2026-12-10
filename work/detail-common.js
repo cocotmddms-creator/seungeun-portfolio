@@ -16,7 +16,7 @@
       const previous=order[(order.indexOf(project)+order.length-1)%order.length];
       for(const [side,destination] of [['previous',previous],['next',next]]){
         const link=footer.querySelector(`.detail-${side}-work`);
-        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}`:`../../?lang=${lang}#work/${destination}`;
+        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=43`:`../../?lang=${lang}&v=43#work/${destination}`;
         const labels=side==='previous'?{ko:'이전 작품',ja:'前の作品',en:'Previous project'}:{ko:'다음 작품',ja:'次の作品',en:'Next project'};
         link.querySelector('span').textContent=labels[lang];link.querySelector('strong').textContent=categories[lang][order.indexOf(destination)];
       }

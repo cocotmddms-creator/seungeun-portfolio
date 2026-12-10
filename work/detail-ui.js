@@ -40,7 +40,7 @@
       let link=host.querySelector(`.project-arrow-${side}`);
       if(!link){link=document.createElement('a');link.className=`project-arrow project-arrow-${side}`;link.dataset.noTranslate='';link.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${delta<0?'m20 6-10 10 10 10':'m12 6 10 10-10 10'}"/></svg>`;host.append(link);}
       const base=standalone?'../../':'./';
-      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}`:`${base}?lang=${language}#work/${destination}`;
+      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=43`:`${base}?lang=${language}&v=43#work/${destination}`;
       const words={ko:['이전 작품','다음 작품'],ja:['前の作品','次の作品'],en:['Previous project','Next project']}[language]||['Previous project','Next project'];
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }
@@ -58,8 +58,23 @@
       const locale=document.documentElement.lang||'ko';
       const sentences=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'sentence'}).segment(text)].map(item=>item.segment):text.split(/(?<=[.!?。！？])(?=\s|[^\x00-\x7F])/u);
       const fragment=document.createDocumentFragment();
-      const meaningUnits=sentences.flatMap(sentence=>sentence.split(/(?<=[,、，])(?=\s|[^\d])/u));
-      meaningUnits.forEach(sentence=>{const line=document.createElement('span');line.className='sentence-line';line.textContent=sentence;fragment.append(line);});
+      sentences.forEach(sentence=>{
+        const [,leading,content,trailing]=sentence.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if(leading)fragment.append(document.createTextNode(leading));
+        if(content){
+          const line=document.createElement('span');line.className='sentence-line';
+          // A sentence that fits stays together. Wider sentences can wrap
+          // between comma-separated clauses; long clauses wrap at words.
+          content.split(/(?<=[,、，])(?=\s|[^\d])/u).forEach(unit=>{
+            const [,before,clause,after]=unit.match(/^(\s*)([\s\S]*?)(\s*)$/);
+            if(before)line.append(document.createTextNode(before));
+            if(clause){const part=document.createElement('span');part.className='meaning-unit';part.textContent=clause;line.append(part);}
+            if(after)line.append(document.createTextNode(after));
+          });
+          fragment.append(line);
+        }
+        if(trailing)fragment.append(document.createTextNode(trailing));
+      });
       paragraph.replaceChildren(fragment);paragraph.dataset.formattedProse='';
       memory.rendered=text;proseMemory.set(paragraph,memory);
     });

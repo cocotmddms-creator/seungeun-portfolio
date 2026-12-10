@@ -5,7 +5,7 @@
 <title>실사·CG 합성 · Seungeun Kim</title>
 
 
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../detail-common.css"><link rel="stylesheet" href="../motion-comparison.css"><link rel="stylesheet" href="../detail-ui.css?v=40"><link rel="stylesheet" href="../../home.css?v=39"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../detail-common.css"><link rel="stylesheet" href="../motion-comparison.css"><link rel="stylesheet" href="../detail-ui.css?v=43"><link rel="stylesheet" href="../../home.css?v=39"></head>
 <body class="detail-document">
 <header class="site-header production-header">
     <button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
@@ -17,13 +17,13 @@
  <div class="wrap">
   <section class="intro"><div class="intro-copy"><h1>Wall of Clocks</h1><p class="summary">촬영 당시 표현되지 못한 시계 소품을 CG로 완성한 작업입니다. 실사 공간에 맞춰 시계를 모델링하고 재질과 조명을 제작한 뒤, 정면 샷과 줌 샷에 합성했습니다.</p></div><dl class="project-facts"><div><dt>작업 기간</dt><dd>1개월</dd></div><div><dt>담당</dt><dd>3D 제작 · 라이팅 · 합성</dd></div><div><dt>도구</dt><dd>Maya · Arnold · Substance 3D Painter · Photoshop · Nuke</dd></div></dl></section><div class="hero">
   <video id="hero" src="../../assets/media/clocks-final.mp4" poster="assets/reflection-front.webp" autoplay muted loop playsinline aria-label="씬 1 정면 구도 최종 합성"></video>
-  <span class="hero-note">Final · Scene 1</span>
+
   <button type="button" class="hero-open" data-film="scene1" aria-label="최종 영상 크게 보기" aria-haspopup="dialog"></button>
  </div>
   <nav class="toc" aria-label="제작과정"><a href="#cleanup">클린업 비교</a><a href="#environment-3d">3D 환경</a><a href="#clock-models">시계 모델</a><a href="#scene1-passes">씬 1 AOV</a><a href="#scene1-final">씬 1 최종 비교</a><a href="#scene2-passes">씬 2 AOV</a><a href="#scene2-final">씬 2 최종 비교</a><a href="#scene2-finish">씬 2 마무리</a></nav>
 
   <section id="cleanup" class="section detail-stage">
-   <div class="section-head"><div><p class="eyebrow">Scene 1 · Plate preparation</p><h2>소파를 지우고<br>벽과 바닥을 복원하기</h2></div><div class="copy"><p>인물과 신문, 커튼의 움직임을 유지하며 벽·바닥과 그림자를 복원했습니다.</p></div></div>
+   <div class="section-head"><div><h2>소파를 지우고<br>벽과 바닥을 복원하기</h2></div><div class="copy"><p>인물과 신문, 커튼의 움직임을 유지하며 벽·바닥과 그림자를 복원했습니다.</p></div></div>
 
    <div class="comparison" aria-label="같은 프레임의 원본과 클린업 결과 비교" data-motion-compare data-motion-before="assets/scene-1-original.mp4" data-motion-after="assets/scene-1-clean.mp4">
     <img src="assets/scene-1-original-still.webp" alt="소파가 남아 있는 원본, 비교 구간 97프레임">
@@ -60,7 +60,7 @@
  </div>
 </main>
 <dialog id="image-dialog" aria-label="이미지 확대"><div class="dialog-head"><span id="image-title"></span><div class="dialog-actions"><button id="zoom-toggle" type="button">원본 크기</button><button data-close type="button">닫기</button></div></div><div class="lightbox-stage"><img id="lightbox" alt=""></div></dialog>
-<dialog id="film-dialog" aria-label="작품 영상 재생"><div class="dialog-head"><span id="film-title"></span><button data-close type="button">닫기</button></div><div class="video-choices" aria-label="비교 영상 단계"></div><div class="video-stage"><video id="film" controls playsinline preload="metadata"></video></div><p class="video-description">전환하면 같은 재생 위치가 유지됩니다.</p></dialog>
+<dialog id="film-dialog" aria-label="작품 영상 재생"><div class="dialog-head"><span id="film-title"></span><button data-close type="button">닫기</button></div><div class="video-choices" aria-label="비교 영상 단계"></div><div class="video-stage"><video id="film" controls playsinline preload="metadata"></video></div></dialog>
 
   <dialog id="site-menu" class="site-menu" aria-label="Main menu">
     <div class="site-menu-header"><button type="button" id="site-menu-close" aria-label="메뉴 닫기"><span></span><span></span></button><a href="#home" data-menu-home>KIM SEUNGEUN</a><nav class="menu-language-nav" aria-label="Language"><a href="?lang=ja" data-detail-lang="ja" lang="ja">JP</a><a href="?lang=ko" data-detail-lang="ko" lang="ko">KR</a><a href="?lang=en" data-detail-lang="en" lang="en">EN</a></nav></div>
@@ -72,4 +72,4 @@
     <iframe id="showreel-frame" title="Showreel 2026 · Kim Seungeun" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </dialog>
 
-<script src="../detail-ui.js?v=39"></script><script src="app.js?v=40"></script><script src="../motion-comparison.js?v=33"></script><script src="translations.js"></script><script src="../detail-common.js?v=39"></script><script src="../../home.js?v=41"></script></body></html>
+<script src="../detail-ui.js?v=43"></script><script src="app.js?v=40"></script><script src="../motion-comparison.js?v=33"></script><script src="translations.js"></script><script src="../detail-common.js?v=43"></script><script src="../../home.js?v=41"></script></body></html>

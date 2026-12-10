@@ -8,7 +8,7 @@ for(const el of document.querySelectorAll('[data-poster]'))el.poster=assetUrl(el
 const hero=document.querySelector('#hero-video');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.autoplay=false;hero.pause();}else hero.play().catch(()=>{});
 document.querySelectorAll('[data-comparison]').forEach(el=>el.querySelector('input').addEventListener('input',e=>el.style.setProperty('--split',e.target.value+'%')));
-document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let side=b.dataset.scene==='side',f=side?'280':'001',name=side?'측면':'정면';let before=document.querySelector('#compare-before'),after=document.querySelector('#compare-after');before.src=assetUrl('original-'+f+'.webp');after.src=assetUrl('final-'+f+'.webp');before.alt=name+' 구도의 한국어 원본';after.alt=name+' 구도의 일본어 교체 최종본';document.querySelector('#compare-caption').textContent=name+' 구도 · 동일 프레임 비교. 경계선을 움직여 확인할 수 있습니다.';}));
+document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let side=b.dataset.scene==='side',f=side?'280':'001',name=side?'측면':'정면';let before=document.querySelector('#compare-before'),after=document.querySelector('#compare-after');before.src=assetUrl('original-'+f+'.webp');after.src=assetUrl('final-'+f+'.webp');before.alt=name+' 구도의 한국어 원본';after.alt=name+' 구도의 일본어 교체 최종본';}));
 let caseGeneration=0;
 async function pickCase(c){
  let generation=++caseGeneration,grid=document.querySelector('.source-grid');grid.setAttribute('aria-busy','true');

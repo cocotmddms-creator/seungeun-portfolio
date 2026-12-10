@@ -187,7 +187,7 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 .project-slide-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;background:#000;z-index:2;pointer-events:none}
 
 /* Start each complete sentence on a new line while allowing natural wrapping. */
-[data-formatted-prose]>.sentence-line{display:block;word-break:inherit;overflow-wrap:normal;white-space:normal;hyphens:none;text-wrap:pretty}
+[data-formatted-prose]>.sentence-line{display:inline-block;max-width:100%;vertical-align:top;word-break:inherit;overflow-wrap:normal;white-space:normal;hyphens:none;text-wrap:pretty}
 .detail-stage .comparison-hint{width:min(100%,720px);max-width:720px}
 .zoomed .rotation-frame>.rotate-left{width:auto!important;height:auto!important}
 
@@ -196,3 +196,17 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 .detail-document .hero>.hero-open:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .detail-document .hero-note{pointer-events:none}
 body[data-view=detail] #detail-play{cursor:zoom-in}
+
+/* Detail copy follows its heading on one consistent left edge. */
+.detail-document .detail-stage .section-head{display:block;margin-bottom:24px}
+.detail-document .detail-stage .section-head h2{margin:0 0 14px}
+.detail-document .detail-stage .section-head>.copy,.detail-document .detail-stage .section-head>div>.copy{width:100%;max-width:960px;margin:0}
+.detail-document .detail-stage .section-head .copy p{margin-top:0}
+.detail-document .detail-stage .section-head .copy p+p{margin-top:12px}
+body[data-view=detail] .detail-stage .case-copy{width:100%;max-width:960px;margin-bottom:24px}
+body[data-view=detail] .detail-stage .case-copy h3{margin:0 0 14px}
+@media(max-width:760px){.detail-document .detail-stage .section-head,body[data-view=detail] .detail-stage .case-copy{margin-bottom:20px}}
+
+[data-formatted-prose]>.sentence-line>.meaning-unit{display:inline-block;max-width:100%;vertical-align:top;white-space:normal;word-break:inherit;overflow-wrap:normal;hyphens:none}
+
+.detail-document .dialog-head>.dialog-actions:only-child{margin-left:auto}
