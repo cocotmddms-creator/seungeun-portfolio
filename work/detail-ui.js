@@ -67,7 +67,7 @@
       for(const [a,b] of intervals){if(last&&a<=last[1]+2)last[1]=Math.max(last[1],b);else{if(last)union+=last[1]-last[0];last=[a,b];}}
       if(last)union+=last[1]-last[0];
       if(union<1)return;
-      const content=stage.getBoundingClientRect().bottom-heading.getBoundingClientRect().top;
+      const content=Math.max(...[...stage.children].map(child=>child.getBoundingClientRect().bottom))-heading.getBoundingClientRect().top;
       const factor=Math.min(1,Math.max(.05,(available-(content-union))/union));
       media.forEach((node,i)=>{
         const height=Math.max(56,rects[i].height*factor);
@@ -124,7 +124,18 @@
       }
     };
     const schedule = () => {if (!raf) raf = requestAnimationFrame(update);};
+    const sizeSections = () => {
+      const available = (window.visualViewport?.height || innerHeight) - top() - nav.offsetHeight - 16;
+      targets.forEach(target => {
+        const title = heading(target);
+        const section = target?.closest('.detail-stage') || target;
+        if (!title || !section || !section.getClientRects().length) return;
+        const inset = title.getBoundingClientRect().top - section.getBoundingClientRect().top;
+        section.style.minHeight = `${Math.ceil(available + inset)}px`;
+      });
+    };
     const alignTarget=()=>{
+      sizeSections();
       if(!pinnedTarget?.isConnected||!nav.getClientRects().length||!pinnedTarget.getClientRects().length)return;
       const y=Math.max(0,window.scrollY+pinnedTarget.getBoundingClientRect().top-top()-nav.offsetHeight-16);
       if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,behavior:'instant'});
