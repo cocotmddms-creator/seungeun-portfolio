@@ -181,6 +181,7 @@ function updateCopy(){
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
  $('#second-shot-play').setAttribute('aria-label',`${t().secondShot} · ${t().play}`);
+ if(currentView==='detail')window.DetailText.refresh($('#detail-page'));
  secondComparison?.updateText();updateWipe();updateComparisonControls();
 }
 function loadVideo(v,file){return window.loadSeekableVideo(v,asset(file));}

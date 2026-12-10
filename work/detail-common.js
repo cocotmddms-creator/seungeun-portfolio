@@ -44,7 +44,8 @@
     memory.last=result;nodeMemory.set(node,memory);
   }
   function translatePage() {
-    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,[data-no-translate]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    window.DetailText.refresh(document.querySelector('main'),translate);
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,[data-no-translate],[data-formatted-prose]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     let node;while(node=walker.nextNode()) updateText(node);
     document.querySelectorAll('[alt],[aria-label]').forEach(el=>{
       const memory=attributeMemory.get(el)||{};

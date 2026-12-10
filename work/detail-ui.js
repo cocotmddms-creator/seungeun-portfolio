@@ -45,6 +45,24 @@
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }
   }};
+  const proseMemory=new WeakMap();
+  const proseSelector='.summary,.detail-summary,.case-copy p,.copy p,.comparison-hint,.shot-summary,.process-copy p,.chapter-intro,.explanation p,.detail-note,.wide-note,.viewer-note,.compare-note,figcaption';
+  window.DetailText={refresh(root,translate=text=>text){
+    root.querySelectorAll(proseSelector).forEach(paragraph=>{
+      if([...paragraph.children].some(child=>!child.classList.contains('sentence-line')))return;
+      const current=paragraph.textContent;
+      let memory=proseMemory.get(paragraph);
+      if(!memory||current!==memory.rendered)memory={source:current};
+      const text=translate(memory.source);
+      if(memory.rendered===text&&paragraph.firstElementChild?.classList.contains('sentence-line'))return;
+      const locale=document.documentElement.lang||'ko';
+      const sentences=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'sentence'}).segment(text)].map(item=>item.segment):text.split(/(?<=[.!?。！？])(?=\s|[^\x00-\x7F])/u);
+      const fragment=document.createDocumentFragment();
+      sentences.forEach(sentence=>{const line=document.createElement('span');line.className='sentence-line';line.textContent=sentence;fragment.append(line);});
+      paragraph.replaceChildren(fragment);paragraph.dataset.formattedProse='';
+      memory.rendered=text;proseMemory.set(paragraph,memory);
+    });
+  }};
   // Visibility starts playback while existing controls retain pause and seek behavior.
   const autoplayControllers=new Set();
   window.observeVideoPlayback=(element,play,pause)=>{
