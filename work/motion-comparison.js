@@ -86,6 +86,7 @@
     }
   }
   document.querySelectorAll('[data-motion-compare]').forEach(root=>new MotionComparison(root));
+  window.DetailStages.refresh();
   document.querySelectorAll('[data-scene=front],[data-scene=side]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelector('#comparison .comparison')?.motionComparison?.reset('../../assets/media/text-original.mp4','../../assets/media/text-final.mp4',b.dataset.scene==='side'?279*1001/30000:0,b.dataset.scene==='side'?0:279*1001/30000);
   }));
