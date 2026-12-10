@@ -9,17 +9,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/posters/matte.jpg" as="image" fetchpriority="high">
   <script>try{if((!location.hash||location.hash==='#home')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch{}</script>
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css?v=38"><link rel="stylesheet" href="work/detail-ui.css?v=38">
-  <script src="content.js" defer></script><script src="case-studies.js" defer></script><script src="work/detail-ui.js?v=37" defer></script><script src="comparison.js?v=33" defer></script><script src="app.js?v=38" defer></script><script src="home.js?v=38" defer></script>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="work/detail-ui.css?v=39"><link rel="stylesheet" href="home.css?v=39">
+  <script src="content.js" defer></script><script src="case-studies.js" defer></script><script src="work/detail-ui.js?v=39" defer></script><script src="comparison.js?v=33" defer></script><script src="app.js?v=39" defer></script><script src="home.js?v=39" defer></script>
 </head>
 <body data-view="home">
   <div class="opening-shutter" id="opening-shutter" aria-hidden="true"><span class="opening-line"></span></div>
   <header class="site-header">
     <button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
     <a class="home-brand" href="#home" data-home>KIM SEUNGEUN</a>
-    <a class="wordmark" href="#home" data-home>SEUNGEUN KIM</a>
-    <nav class="main-nav" aria-label="Main navigation"><button type="button" data-reel data-copy="playReel">쇼릴 재생</button><a href="#about" data-route="about" data-copy="about">소개</a></nav>
-    <button type="button" class="detail-header-return" data-home data-copy="back">작품 목록으로</button>
+    <nav hidden class="main-nav" aria-label="Main navigation"><button type="button" data-reel data-copy="playReel">쇼릴 재생</button><a href="#about" data-route="about" data-copy="about">소개</a></nav>
     <nav class="language-nav" aria-label="Language"><a href="?lang=ja" data-lang="ja" lang="ja" aria-label="日本語">JP</a><a href="?lang=ko" data-lang="ko" lang="ko" aria-label="한국어" aria-current="true">KR</a><a href="?lang=en" data-lang="en" lang="en" aria-label="English">EN</a></nav>
   </header>
 
@@ -49,7 +47,7 @@
     </section>
 
     <article class="detail-page page-width" id="detail-page" hidden>
-      <div class="detail-top reveal"><button type="button" class="text-link" data-home data-copy="back">작품 목록으로</button><span id="detail-position" class="metadata"></span></div>
+      <div class="detail-top reveal"><span id="detail-position" class="metadata"></span></div>
       <section class="detail-intro"><div class="intro-copy"><p class="eyebrow" id="detail-eyebrow" hidden></p><h1 class="line-reveal"><span id="detail-heading"></span></h1><p id="detail-summary" class="detail-summary reveal"></p></div><dl class="project-facts"><div><dt data-copy="role">담당 작업</dt><dd id="detail-role"></dd></div><div><dt data-copy="period">제작 기간</dt><dd id="detail-period"></dd></div><div><dt data-copy="tools">사용 도구</dt><dd id="detail-tools"></dd></div></dl></section>
       <button type="button" class="final-media reveal" id="detail-play"><video id="detail-preview" muted autoplay loop playsinline preload="metadata"></video><img id="detail-poster" alt="" width="1920" height="1080"><span class="play-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg></span><span class="play-label" data-copy="play">재생</span></button>
 
@@ -76,10 +74,10 @@
       </section>
 
       <section class="process-section" aria-labelledby="process-heading"><h2 id="process-heading" class="reveal" data-copy="process">제작 과정</h2><div id="process-content"></div></section>
-      <footer class="detail-bottom reveal"><button type="button" class="text-link" data-home data-copy="back">작품 목록으로</button><button type="button" id="next-project"><span data-copy="next">다음 작품</span><span id="next-project-name"></span></button></footer>
+      <footer class="detail-bottom reveal"><a id="previous-project" class="detail-previous-work"><span data-copy="previous">이전 작품</span><span id="previous-project-name"></span></a><a id="next-project" class="detail-next-work"><span data-copy="next">다음 작품</span><span id="next-project-name"></span></a></footer>
     </article>
 
-    <section class="profile-page page-width" id="profile-page" hidden><button type="button" class="text-link reveal" data-home data-copy="back">작품 목록으로</button><div class="profile-grid"><div><h1 class="line-reveal"><span data-copy="name">김승은</span></h1><p class="profile-job reveal" data-copy="job">컴포지팅 아티스트</p></div><div class="profile-content reveal"><p data-copy="bio"></p><h2 data-copy="tools">사용 도구</h2><p class="muted">Nuke, Maya, Arnold, Substance 3D Painter, Photoshop, Unreal Engine</p><h2 data-copy="contact">연락처</h2><a href="mailto:tmdseung01@gmail.com">tmdseung01@gmail.com</a></div></div></section>
+    <section class="profile-page page-width" id="profile-page" hidden><div class="profile-grid"><div><h1 class="line-reveal"><span data-copy="name">김승은</span></h1><p class="profile-job reveal" data-copy="job">컴포지팅 아티스트</p></div><div class="profile-content reveal"><p data-copy="bio"></p><h2 data-copy="tools">사용 도구</h2><p class="muted">Nuke, Maya, Arnold, Substance 3D Painter, Photoshop, Unreal Engine</p><h2 data-copy="contact">연락처</h2><a href="mailto:tmdseung01@gmail.com">tmdseung01@gmail.com</a></div></div></section>
 
   </main>
 

@@ -177,7 +177,12 @@ function updateCopy(){
    $('#comparison-hint').textContent=detailIndex===3?t().rotoNote:t().compareHint;
   }
   $('#matte-breakdown-play').setAttribute('aria-label',`${t().categories[0]} · ${t().breakdown} · ${t().play}`);
-  $('#next-project-name').textContent=t().categories[(detailIndex+1)%projects.length];
+  const previous=(detailIndex+projects.length-1)%projects.length,next=(detailIndex+1)%projects.length;
+  $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
+  for(const [id,index] of [['previous-project',previous],['next-project',next]]){
+    const project=projects[index].id;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}`:`?lang=${language}#work/${project}`;
+  }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
  $('#second-shot-play').setAttribute('aria-label',`${t().secondShot} · ${t().play}`);
@@ -245,7 +250,7 @@ $('#lightbox-zoom').addEventListener('click',()=>{const zoomed=$('#image-lightbo
 $('#lightbox-close').addEventListener('click',closeImage);$('#image-lightbox').addEventListener('cancel',event=>{event.preventDefault();closeImage();});$('#image-lightbox').addEventListener('close',()=>{document.body.classList.remove('image-open');});
 $('#gallery-video').addEventListener('ended',()=>{if(currentView==='home')moveGallery(1);});
 
-$('#detail-play').addEventListener('click',()=>openPlayer(projects[detailIndex].file));$('#next-project').addEventListener('click',()=>navigate('detail',(detailIndex+1)%projects.length));
+$('#detail-play').addEventListener('click',()=>openPlayer(projects[detailIndex].file));
 $('#comparison-stage').addEventListener('change',event=>loadComparison(Number(event.target.value)));
 $('#comparison-wipe').addEventListener('input',updateWipe);$('#comparison-toggle').addEventListener('click',toggleComparison);
 $('#comparison-seek').disabled=true;

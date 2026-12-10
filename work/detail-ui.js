@@ -200,13 +200,13 @@
   document.addEventListener('DOMContentLoaded',()=>{scheduleOverview();if(document.body.classList.contains('detail-document'))enterProject();});
   let leaving=false;
   document.addEventListener('click',event=>{
-    const link=event.target.closest('.project-arrow,.detail-next-work');
+    const link=event.target.closest('.project-arrow,.detail-next-work,.detail-previous-work');
     if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     event.preventDefault();event.stopPropagation();
     if(leaving)return;
     leaving=true;
     const intro=document.querySelector('.intro,.detail-intro');
-    const direction=link.classList.contains('project-arrow-previous')?-1:1;
+    const direction=(link.classList.contains('project-arrow-previous')||link.classList.contains('detail-previous-work'))?-1:1;
     slideDirection=direction;
     try{sessionStorage.setItem('project-slide',String(direction));}catch{}
     slideFrame=captureProjectFrame();
