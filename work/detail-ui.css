@@ -171,8 +171,8 @@ body[data-view=detail] .detail-hero #detail-play{height:100%;max-height:none}
 :is(.intro,.detail-intro) .line-reveal>span{animation:none}
 body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-play.reveal{opacity:1;transform:none;transition:none}
 .rotation-frame{container-type:size}
-.rotation-frame:has(>.rotate-left){display:grid;place-items:center;overflow:hidden}
-.rotation-frame>.rotate-left{width:calc(100cqh - 16px)!important;height:calc(100cqw - 16px)!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:rotate(-90deg)}
+.rotation-frame:has(>.rotate-left){position:relative;display:block;overflow:hidden}
+.rotation-frame>.rotate-left{position:absolute;left:50%;top:50%;width:calc(100cqh - 16px)!important;height:calc(100cqw - 16px)!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:translate(-50%,-50%) rotate(-90deg)}
 
 #detail-play #detail-preview{width:100%;height:100%;object-fit:contain;display:block}
 #detail-play:has(#detail-preview) :is(#detail-poster,.play-mark,.play-label){display:none}
@@ -189,3 +189,4 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 /* Start each complete sentence on a new line while allowing natural wrapping. */
 [data-formatted-prose]>.sentence-line{display:block;word-break:inherit;overflow-wrap:normal;white-space:normal;hyphens:none;text-wrap:pretty}
 .detail-stage .comparison-hint{width:min(100%,720px);max-width:720px}
+.zoomed .rotation-frame>.rotate-left{width:auto!important;height:auto!important}

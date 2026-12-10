@@ -9,12 +9,14 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/posters/matte.jpg" as="image" fetchpriority="high">
   <script>try{if((!location.hash||location.hash==='#home')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch{}</script>
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="work/detail-ui.css?v=36">
-  <script src="content.js" defer></script><script src="case-studies.js" defer></script><script src="work/detail-ui.js?v=37" defer></script><script src="comparison.js?v=33" defer></script><script src="app.js?v=35" defer></script>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css?v=38"><link rel="stylesheet" href="work/detail-ui.css?v=38">
+  <script src="content.js" defer></script><script src="case-studies.js" defer></script><script src="work/detail-ui.js?v=37" defer></script><script src="comparison.js?v=33" defer></script><script src="app.js?v=38" defer></script><script src="home.js?v=38" defer></script>
 </head>
 <body data-view="home">
   <div class="opening-shutter" id="opening-shutter" aria-hidden="true"><span class="opening-line"></span></div>
   <header class="site-header">
+    <button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
+    <a class="home-brand" href="#home" data-home>KIM SEUNGEUN</a>
     <a class="wordmark" href="#home" data-home>SEUNGEUN KIM</a>
     <nav class="main-nav" aria-label="Main navigation"><button type="button" data-reel data-copy="playReel">쇼릴 재생</button><a href="#about" data-route="about" data-copy="about">소개</a></nav>
     <button type="button" class="detail-header-return" data-home data-copy="back">작품 목록으로</button>
@@ -24,10 +26,26 @@
   <main>
     <section class="gallery" id="gallery" aria-label="작품 갤러리">
       <h1 class="sr-only">SEUNGEUN KIM — Compositing Portfolio</h1>
-      <button type="button" class="gallery-open" id="gallery-open" aria-label="매트 페인팅 작업 내용 보기"><video id="gallery-video" poster="assets/posters/matte.jpg" width="1920" height="1080" aria-label="매트 페인팅 완성 영상" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></button>
+      <div class="gallery-open" id="gallery-open" aria-label="매트 페인팅 작업 내용 보기"><video id="gallery-video" poster="assets/posters/matte.jpg" width="1920" height="1080" aria-label="매트 페인팅 완성 영상" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
       <button type="button" class="gallery-edge edge-left" data-move="-1" aria-label="이전 작품"><span class="edge-arrow"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 8 13 20l12 12"/></svg></span></button>
       <button type="button" class="gallery-edge edge-right" data-move="1" aria-label="다음 작품"><span class="edge-arrow"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m15 8 12 12-12 12"/></svg></span></button>
       <div class="gallery-footer"><span class="gallery-count" id="gallery-count" aria-live="polite">1 / 5</span><nav class="gallery-pagination" id="gallery-pagination" aria-label="작품 갤러리"></nav><button type="button" id="gallery-detail" data-copy="openDetail">클릭하거나 스크롤해 작업 내용 보기</button></div>
+    </section>
+
+    <section id="home-work" class="home-work" aria-labelledby="home-work-title">
+      <h2 id="home-work-title">Work</h2>
+      <div class="work-tree">
+        <details class="compositing-category" id="compositing-category"><summary>Compositing</summary>
+          <nav class="compositing-links" aria-label="Compositing projects">
+            <button type="button" data-home-project="0">Matte Painting</button>
+            <button type="button" data-home-project="2">CG Integration</button>
+            <button type="button" data-home-project="4">FX Compositing</button>
+            <button type="button" data-home-project="1">Text Replacement</button>
+            <button type="button" data-home-project="3">Rotoscoping</button>
+          </nav>
+        </details>
+        <p class="future-category">Nuke Tools</p><p class="future-category">AI VFX</p><p class="future-category">Storyboard</p>
+      </div>
     </section>
 
     <article class="detail-page page-width" id="detail-page" hidden>
@@ -64,6 +82,16 @@
     <section class="profile-page page-width" id="profile-page" hidden><button type="button" class="text-link reveal" data-home data-copy="back">작품 목록으로</button><div class="profile-grid"><div><h1 class="line-reveal"><span data-copy="name">김승은</span></h1><p class="profile-job reveal" data-copy="job">컴포지팅 아티스트</p></div><div class="profile-content reveal"><p data-copy="bio"></p><h2 data-copy="tools">사용 도구</h2><p class="muted">Nuke, Maya, Arnold, Substance 3D Painter, Photoshop, Unreal Engine</p><h2 data-copy="contact">연락처</h2><a href="mailto:tmdseung01@gmail.com">tmdseung01@gmail.com</a></div></div></section>
 
   </main>
+
+  <dialog id="site-menu" class="site-menu" aria-label="Main menu">
+    <div class="site-menu-header"><button type="button" id="site-menu-close" aria-label="메뉴 닫기"><span></span><span></span></button><a href="#home" data-menu-home>KIM SEUNGEUN</a><nav class="menu-language-nav" aria-label="Language"><a href="?lang=ja" data-lang="ja" lang="ja">JP</a><a href="?lang=ko" data-lang="ko" lang="ko">KR</a><a href="?lang=en" data-lang="en" lang="en">EN</a></nav></div>
+    <nav class="site-menu-links" aria-label="Main navigation"><button type="button" id="menu-showreel">Showreel</button><button type="button" id="menu-work">Work</button><a href="#about" data-route="about" data-menu-close>About</a></nav>
+  </dialog>
+
+  <dialog class="showreel-dialog" id="showreel-dialog" aria-label="Showreel">
+    <div class="showreel-header"><span>Showreel</span><a href="https://youtu.be/SyeiHvFcal0" target="_blank" rel="noopener">YouTube ↗</a><button type="button" id="showreel-close" aria-label="쇼릴 닫기">×</button></div>
+    <iframe id="showreel-frame" title="Showreel 2026 · Kim Seungeun" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </dialog>
 
   <dialog class="image-lightbox" id="image-lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-header"><p id="lightbox-caption"></p><div class="lightbox-actions"><button type="button" id="lightbox-zoom" aria-pressed="false">100%</button><button type="button" id="lightbox-close" data-copy="close">닫기</button></div></div><div class="lightbox-stage"><img id="lightbox-image" alt=""></div></dialog>
   <dialog class="fullscreen-player" id="fullscreen-player" aria-label="영상 전체 화면 재생"><button type="button" class="player-close" id="player-close"><span data-copy="close">닫기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><video id="player-video" controls playsinline preload="none"></video><p class="player-error" id="player-error" role="status" hidden></p></dialog>
