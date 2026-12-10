@@ -162,3 +162,14 @@ html:lang(ko) :is(p,h1,h2,h3,h4,figcaption,dt,dd,li,.copy,.summary,.detail-summa
 /* Each contents destination occupies at least the visible detail area. */
 .detail-stage{min-height:calc(100svh - 96px)}
 @media(max-width:760px){.detail-stage{min-height:calc(100svh - 80px)}}
+
+/* Keep the overview and project entrance consistent across all five works. */
+.detail-document .hero,body[data-view=detail] .detail-hero{height:var(--overview-media-height,48svh);max-height:none;aspect-ratio:auto;min-height:120px}
+body[data-view=detail] .detail-hero #detail-play{height:100%;max-height:none}
+.detail-document .hero video{object-fit:contain}
+:is(.intro,.detail-intro) .line-reveal{overflow:visible}
+:is(.intro,.detail-intro) .line-reveal>span{animation:none}
+body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-play.reveal{opacity:1;transform:none;transition:none}
+.rotation-frame{container-type:size}
+.rotation-frame:has(>.rotate-left){display:grid;place-items:center;overflow:hidden}
+.rotation-frame>.rotate-left{width:calc(100cqh - 16px)!important;height:calc(100cqw - 16px)!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:rotate(-90deg)}

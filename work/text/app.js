@@ -16,9 +16,9 @@ async function pickCase(c){
  let generation=++caseGeneration,grid=document.querySelector('.source-grid');grid.setAttribute('aria-busy','true');
  try{
   let kinds=['original','clean','text','final'];
-  let prepared=await Promise.all(kinds.map(async k=>{let im=new Image();im.src=assetUrl(c[k]);await im.decode();im.id='source-'+k;im.alt=c.title+' · '+({original:'원본 영역',clean:'Photoshop 클린 패치',text:'일본어 문구 소스',final:'최종 합성 영역'})[k];return im;}));
+  let prepared=await Promise.all(kinds.map(async k=>{let im=new Image();im.src=assetUrl(c[k]);await im.decode();im.id='source-'+k;im.classList.toggle('rotate-left',c.id===2&&k==='clean');im.alt=c.title+' · '+({original:'원본 영역',clean:'Photoshop 클린 패치',text:'일본어 문구 소스',final:'최종 합성 영역'})[k];return im;}));
   if(generation!==caseGeneration)return;
-  prepared.forEach(im=>document.querySelector('#'+im.id).replaceWith(im));
+  prepared.forEach(im=>{const old=document.querySelector('#'+im.id);old.parentElement.classList.toggle('rotation-frame',im.classList.contains('rotate-left'));old.replaceWith(im);});
   document.querySelector('#source-context').textContent=c.context;
   document.querySelector('#original-info').textContent='원본 영상 · '+c.frame+'프레임';
   document.querySelector('#final-info').textContent='최종 영상 · '+c.frame+'프레임';
@@ -33,7 +33,7 @@ document.querySelectorAll('[data-tone]').forEach(b=>b.addEventListener('click',(
 const imageDialog=document.querySelector('#image-dialog'),largeImage=document.querySelector('#large-image'),videoDialog=document.querySelector('#video-dialog'),largeVideo=document.querySelector('#large-video');let trigger=null,heroWasPlaying=false;
 function lock(){document.body.classList.add('modal-open');heroWasPlaying=!hero.paused;hero.pause();}
 function unlock(){document.body.classList.remove('modal-open');if(heroWasPlaying)hero.play().catch(()=>{});if(trigger)trigger.focus({preventScroll:true});}
-document.querySelectorAll('[data-inspect]').forEach(b=>b.addEventListener('click',()=>{trigger=b;let im=b.querySelector('img');largeImage.src=im.src;largeImage.alt=im.alt;document.querySelector('#image-title').textContent=im.alt;imageDialog.classList.remove('zoomed');document.querySelector('#image-zoom').textContent='원본 크기';let alpha=b.classList.contains('alpha-background');imageDialog.querySelector('.lightbox-stage').classList.toggle('alpha-background',alpha);lock();imageDialog.showModal();}));
+document.querySelectorAll('[data-inspect]').forEach(b=>b.addEventListener('click',()=>{trigger=b;let im=b.querySelector('img');largeImage.src=im.src;largeImage.alt=im.alt;largeImage.classList.toggle('rotate-left',im.classList.contains('rotate-left'));largeImage.parentElement.classList.toggle('rotation-frame',im.classList.contains('rotate-left'));document.querySelector('#image-title').textContent=im.alt;imageDialog.classList.remove('zoomed');document.querySelector('#image-zoom').textContent='원본 크기';let alpha=b.classList.contains('alpha-background');imageDialog.querySelector('.lightbox-stage').classList.toggle('alpha-background',alpha);lock();imageDialog.showModal();}));
 document.querySelector('#image-close').addEventListener('click',()=>imageDialog.close());imageDialog.addEventListener('close',unlock);
 document.querySelector('#image-zoom').addEventListener('click',e=>{let z=imageDialog.classList.toggle('zoomed');e.target.textContent=z?'화면에 맞춤':'원본 크기';let st=imageDialog.querySelector('.lightbox-stage');st.scrollLeft=0;st.scrollTop=0;});
 function playFinal(e){trigger=e.currentTarget;lock();largeVideo.src=hero.src;largeVideo.currentTime=0;videoDialog.showModal();largeVideo.play().catch(()=>{});}

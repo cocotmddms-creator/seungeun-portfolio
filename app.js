@@ -152,7 +152,7 @@ function buildDetail(){
  $('#detail-position').textContent=`${detailIndex+1} / ${projects.length}`;
  $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().play}`);
  buildProcess();$('#comparison-wipe').value='50';updateWipe();
- const heading=$('#detail-heading');heading.style.animation='none';requestAnimationFrame(()=>{heading.style.animation='';});
+ window.DetailOverview.enter();
 }
 function updateCopy(){
  document.documentElement.lang=language;
