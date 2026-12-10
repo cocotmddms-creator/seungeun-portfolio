@@ -49,6 +49,28 @@
   const scrollToWork=()=>{if(location.hash==='#work')requestAnimationFrame(()=>document.querySelector('#home-work').scrollIntoView({behavior:'instant',block:'start'}));};
   window.addEventListener('hashchange',scrollToWork);scrollToWork();
 
+  // Each visit to the home hero advances to Work after five idle seconds.
+  let homeScrollTimer=0;
+  const cancelHomeScroll=()=>{clearTimeout(homeScrollTimer);homeScrollTimer=0;};
+  const scheduleHomeScroll=()=>{
+    cancelHomeScroll();
+    if(document.body.dataset.view!=='home'||location.hash==='#work'||scrollY>1||document.hidden||document.querySelector('dialog[open]'))return;
+    homeScrollTimer=setTimeout(()=>{
+      homeScrollTimer=0;
+      if(document.body.dataset.view==='home'&&scrollY<=1&&!document.hidden&&!document.querySelector('dialog[open]')){
+        document.querySelector('#home-work').scrollIntoView({behavior:reducedMotion()?'instant':'smooth',block:'start'});
+      }
+    },5000);
+  };
+  new MutationObserver(()=>requestAnimationFrame(scheduleHomeScroll)).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+  window.addEventListener('scroll',cancelHomeScroll,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHomeScroll();});
+  document.addEventListener('click',event=>{
+    if(event.target.closest('[data-home],[data-menu-home]'))requestAnimationFrame(scheduleHomeScroll);
+    else if(event.target.closest('#site-menu-toggle,#menu-work,#menu-showreel,[data-route]'))cancelHomeScroll();
+  });
+  scheduleHomeScroll();
+
   // A spring-following preview for the five Work links, using our own project images.
   const links=document.querySelector('.compositing-links');
   const preview=document.createElement('div');preview.className='work-hover-preview';preview.setAttribute('aria-hidden','true');
