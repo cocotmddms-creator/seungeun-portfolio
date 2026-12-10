@@ -40,7 +40,7 @@
       let link=host.querySelector(`.project-arrow-${side}`);
       if(!link){link=document.createElement('a');link.className=`project-arrow project-arrow-${side}`;link.dataset.noTranslate='';link.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${delta<0?'m20 6-10 10 10 10':'m12 6 10 10-10 10'}"/></svg>`;host.append(link);}
       const base=standalone?'../../':'./';
-      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=46`:`${base}?lang=${language}&v=46#work/${destination}`;
+      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=47`:`${base}?lang=${language}&v=47#work/${destination}`;
       const words={ko:['이전 작품','다음 작품'],ja:['前の作品','次の作品'],en:['Previous project','Next project']}[language]||['Previous project','Next project'];
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }
@@ -244,7 +244,9 @@
       const heading=stage.querySelector('h2,h3');if(!heading)return;
       const media=[...new Set(stage.querySelectorAll(mediaSelector))].filter(n=>n.closest('.detail-stage')===stage&&n.getBoundingClientRect().height>0&&!n.parentElement.closest(mediaSelector));
       if(!media.length)return;
-      // Measure the designed layout, rather than enlarging the previous fit.
+      // Reset every fitted width before measuring the designed layout.
+      stage.style.removeProperty('--comparison-media-width');
+      stage.querySelectorAll('.roto-process-pair').forEach(pair=>pair.style.removeProperty('max-width'));
       media.forEach(node=>{node.style.removeProperty('max-width');if(node.matches('iframe,.source-image'))node.style.removeProperty('height');if(node.parentElement.classList.contains('motion-shell'))node.parentElement.style.removeProperty('max-width');});
       const rects=media.map(n=>n.getBoundingClientRect());
       const intervals=rects.map(r=>[r.top,r.bottom]).sort((a,b)=>a[0]-b[0]);
@@ -252,7 +254,10 @@
       for(const [a,b] of intervals){if(last&&a<=last[1]+2)last[1]=Math.max(last[1],b);else{if(last)union+=last[1]-last[0];last=[a,b];}}
       if(last)union+=last[1]-last[0];
       if(union<1)return;
-      const content=Math.max(...[...stage.children].map(child=>child.getBoundingClientRect().bottom))-heading.getBoundingClientRect().top;
+      // Hidden status elements have a zero viewport rect. Counting that rect
+      // makes off-screen sections appear taller as the page scrolls down.
+      const visibleChildren=[...stage.children].filter(child=>child.getClientRects().length);
+      const content=Math.max(...visibleChildren.map(child=>child.getBoundingClientRect().bottom))-heading.getBoundingClientRect().top;
       const factor=Math.min(1,Math.max(.05,(available-(content-union))/union));
       media.forEach((node,i)=>{
         const height=Math.max(56,rects[i].height*factor);
