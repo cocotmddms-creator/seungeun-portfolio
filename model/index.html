@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>SEUNGEUN KIM — Clock / 3D</title>
+ <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="viewer.css">
+ <script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/"}}</script>
+ <script type="module" src="viewer.js?v=24"></script>
+</head>
+<body>
+ <main id="viewer" aria-label="시계 3D 모델">
+  <header class="viewer-header"><div class="viewer-heading"><span class="viewer-title" data-text="title">시계 모델</span><select id="model-select" aria-label="모델 선택" disabled><option>Clock 01</option></select></div><div class="viewer-controls"><div class="view-modes" role="group" data-label="mode"><button type="button" data-mode="material" aria-pressed="true" data-text="material">재질</button><button type="button" data-mode="shape" aria-pressed="false" data-text="shape">형태</button><button type="button" data-mode="wireframe" aria-pressed="false" data-text="wireframe">와이어프레임</button></div><button type="button" id="reset" data-text="reset">시점 초기화</button><button type="button" id="expand" data-text="expand">크게 보기</button></div></header>
+
+  <img id="model-poster" alt="" hidden>
+  <canvas id="clock-canvas" tabindex="0" aria-label="드래그하여 회전하고 휠 또는 핀치로 확대하는 시계 3D 모델"></canvas>
+  <p id="viewer-status" role="status" data-text="loading">3D 모델을 불러오는 중</p>
+  <footer class="viewer-footer"><p data-text="help">드래그하여 회전 · 휠 또는 핀치로 확대</p><p class="render-note" data-text="note">실시간 재질 미리보기</p></footer>
+ </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="김승은의 컴포지팅 포트폴리오. 완성 영상, 원본 비교와 제작 과정. 한국어・日本語・English.">
+  <title>SEUNGEUN KIM — Compositing Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/posters/matte.jpg" as="image" fetchpriority="high">
+  <script>try{if((!location.hash||location.hash==='#home')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch{}</script>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="work/detail-ui.css?v=26">
+  <script src="content.js" defer></script><script src="case-studies.js" defer></script><script src="work/detail-ui.js?v=26" defer></script><script src="comparison.js?v=26" defer></script><script src="app.js?v=26" defer></script>
+</head>
+<body data-view="home">
+  <div class="opening-shutter" id="opening-shutter" aria-hidden="true"><span class="opening-line"></span></div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" data-home>SEUNGEUN KIM</a>
+    <nav class="main-nav" aria-label="Main navigation"><button type="button" data-reel data-copy="playReel">쇼릴 재생</button><a href="#about" data-route="about" data-copy="about">소개</a></nav>
+    <button type="button" class="detail-header-return" data-home data-copy="back">작품 목록으로</button>
+    <nav class="language-nav" aria-label="Language"><a href="?lang=ja" data-lang="ja" lang="ja" aria-label="日本語">JP</a><a href="?lang=ko" data-lang="ko" lang="ko" aria-label="한국어" aria-current="true">KR</a><a href="?lang=en" data-lang="en" lang="en" aria-label="English">EN</a></nav>
+  </header>
+
+  <main>
+    <section class="gallery" id="gallery" aria-label="작품 갤러리">
+      <h1 class="sr-only">SEUNGEUN KIM — Compositing Portfolio</h1>
+      <button type="button" class="gallery-open" id="gallery-open" aria-label="매트 페인팅 작업 내용 보기"><video id="gallery-video" poster="assets/posters/matte.jpg" width="1920" height="1080" aria-label="매트 페인팅 완성 영상" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video></button>
+      <button type="button" class="gallery-edge edge-left" data-move="-1" aria-label="이전 작품"><span class="edge-arrow"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 8 13 20l12 12"/></svg></span></button>
+      <button type="button" class="gallery-edge edge-right" data-move="1" aria-label="다음 작품"><span class="edge-arrow"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m15 8 12 12-12 12"/></svg></span></button>
+      <div class="gallery-footer"><span class="gallery-count" id="gallery-count" aria-live="polite">1 / 5</span><nav class="gallery-pagination" id="gallery-pagination" aria-label="작품 갤러리"></nav><button type="button" id="gallery-detail" data-copy="openDetail">클릭하거나 스크롤해 작업 내용 보기</button></div>
+    </section>
+
+    <article class="detail-page page-width" id="detail-page" hidden>
+      <div class="detail-top reveal"><button type="button" class="text-link" data-home data-copy="back">작품 목록으로</button><span id="detail-position" class="metadata"></span></div>
+      <section class="detail-intro"><div class="intro-copy"><p class="eyebrow" id="detail-eyebrow" hidden></p><h1 class="line-reveal"><span id="detail-heading"></span></h1><p id="detail-summary" class="detail-summary reveal"></p></div><dl class="project-facts"><div><dt data-copy="role">담당 작업</dt><dd id="detail-role"></dd></div><div><dt data-copy="period">제작 기간</dt><dd id="detail-period"></dd></div><div><dt data-copy="tools">사용 도구</dt><dd id="detail-tools"></dd></div></dl></section>
+      <button type="button" class="final-media reveal" id="detail-play"><img id="detail-poster" alt="" width="1920" height="1080"><span class="play-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg></span><span class="play-label" data-copy="play">재생</span></button>
+
+      <nav id="detail-toc" class="detail-toc" aria-label="제작 과정"></nav>
+
+      <section class="breakdown-section reveal" id="matte-breakdown-section" aria-labelledby="matte-breakdown-heading" hidden>
+        <div class="section-heading"><h2 id="matte-breakdown-heading" data-copy="breakdown">브레이크다운</h2></div>
+        <button type="button" class="final-media" id="matte-breakdown-play" data-video="matte-breakdown"><img src="assets/posters/matte.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg></span><span class="play-label" data-copy="play">재생</span></button>
+      </section>
+
+      <section class="comparison-section detail-stage reveal" id="final-comparison" aria-labelledby="comparison-heading">
+        <div class="section-heading"><h2 id="comparison-heading" data-copy="comparison">원본·최종 비교</h2><label class="stage-label" id="stage-label"><span class="sr-only" data-copy="compareStage">비교할 제작 단계</span><select id="comparison-stage" aria-label="비교할 제작 단계"></select></label></div>
+        <div class="comparison-frame" id="comparison-frame"><video id="comparison-after" muted playsinline preload="metadata" aria-label="최종본"></video><div class="comparison-before" id="comparison-before-clip"><video id="comparison-before" muted playsinline preload="metadata" aria-label="원본"></video></div><div class="comparison-divider" id="comparison-divider"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 6-4 4 4 4m6-8 4 4-4 4"/></svg></span></div><input class="comparison-wipe" id="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="원본·최종 비교 위치"></div>
+        <div class="compare-labels"><span class="comparison-label label-before" id="comparison-before-label">원본</span><span class="comparison-label label-after" data-copy="final">최종본</span></div><div class="comparison-controls"><button type="button" id="comparison-toggle" aria-label="비교 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></button><input type="range" id="comparison-seek" min="0" max="10" step="0.001" value="0" aria-label="재생 위치"><span class="timecode" id="comparison-time">00:00 / 00:00</span></div><p class="comparison-hint" id="comparison-hint"></p><p class="media-status" id="comparison-status" role="status" hidden></p>
+      </section>
+
+      <section class="second-shot-section reveal" id="second-shot-section" aria-labelledby="second-shot-heading" hidden>
+        <div class="section-heading"><h2 id="second-shot-heading" data-copy="secondShot">두 번째 샷</h2></div>
+        <p class="shot-summary" data-copy="secondShotSummary"></p>
+        <button type="button" class="final-media" id="second-shot-play" data-video="clocks-second-final"><img src="assets/posters/clocks-second.jpg" alt="" width="1920" height="1080" loading="lazy"><span class="play-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg></span><span class="play-label" data-copy="play">재생</span></button>
+        <h3 class="shot-comparison-heading" data-copy="comparison">원본·최종 비교</h3>
+        <div class="comparison-frame" id="second-comparison-frame"><video id="second-comparison-after" muted playsinline preload="metadata"></video><div class="comparison-before" id="second-comparison-before-clip"><video id="second-comparison-before" muted playsinline preload="metadata"></video></div><div class="comparison-divider" id="second-comparison-divider"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 6-4 4 4 4m6-8 4 4-4 4"/></svg></span></div><input class="comparison-wipe" id="second-comparison-wipe" type="range" min="0" max="100" value="50" aria-label="원본·최종 비교 위치"></div>
+        <div class="compare-labels"><span class="comparison-label label-before" data-copy="original">원본</span><span class="comparison-label label-after" data-copy="final">최종본</span></div><div class="comparison-controls"><button type="button" id="second-comparison-toggle" aria-label="비교 영상 재생" disabled></button><input type="range" id="second-comparison-seek" min="0" max="7.34" step="0.001" value="0" aria-label="재생 위치"><span class="timecode" id="second-comparison-time">00:00 / 00:00</span></div><p class="comparison-hint" data-copy="compareHint"></p><p class="media-status" id="second-comparison-status" role="status" hidden></p>
+      </section>
+
+      <section class="process-section" aria-labelledby="process-heading"><h2 id="process-heading" class="reveal" data-copy="process">제작 과정</h2><div id="process-content"></div></section>
+      <footer class="detail-bottom reveal"><button type="button" class="text-link" data-home data-copy="back">작품 목록으로</button><button type="button" id="next-project"><span data-copy="next">다음 작품</span><span id="next-project-name"></span></button></footer>
+    </article>
+
+    <section class="profile-page page-width" id="profile-page" hidden><button type="button" class="text-link reveal" data-home data-copy="back">작품 목록으로</button><div class="profile-grid"><div><h1 class="line-reveal"><span data-copy="name">김승은</span></h1><p class="profile-job reveal" data-copy="job">컴포지팅 아티스트</p></div><div class="profile-content reveal"><p data-copy="bio"></p><h2 data-copy="tools">사용 도구</h2><p class="muted">Nuke, Maya, Arnold, Substance 3D Painter, Photoshop, Unreal Engine</p><h2 data-copy="contact">연락처</h2><a href="mailto:tmdseung01@gmail.com">tmdseung01@gmail.com</a></div></div></section>
+
+  </main>
+
+  <dialog class="image-lightbox" id="image-lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-header"><p id="lightbox-caption"></p><div class="lightbox-actions"><button type="button" id="lightbox-zoom" aria-pressed="false">100%</button><button type="button" id="lightbox-close" data-copy="close">닫기</button></div></div><div class="lightbox-stage"><img id="lightbox-image" alt=""></div></dialog>
+  <dialog class="fullscreen-player" id="fullscreen-player" aria-label="영상 전체 화면 재생"><button type="button" class="player-close" id="player-close"><span data-copy="close">닫기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><video id="player-video" controls playsinline preload="none"></video><p class="player-error" id="player-error" role="status" hidden></p></dialog>
+</body>
+</html>

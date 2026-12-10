@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실사·CG 합성 · Seungeun Kim</title>
+
+
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../detail-common.css"><link rel="stylesheet" href="../motion-comparison.css"><link rel="stylesheet" href="../detail-ui.css?v=26"></head>
+<body class="detail-document">
+<header class="production-header"><a class="name" data-index-link>SEUNGEUN KIM</a><nav class="detail-navigation"><a data-index-link>작품 목록으로</a><nav class="detail-languages" aria-label="언어"><a data-detail-lang="ja" lang="ja">JP</a><a data-detail-lang="ko" lang="ko">KR</a><a data-detail-lang="en" lang="en">EN</a></nav></nav></header>
+<main id="top">
+
+ <div class="wrap">
+  <section class="intro"><div class="intro-copy"><h1>Wall of Clocks</h1><p class="summary">촬영 당시 표현되지 못한 시계 소품을 CG로 완성한 작업입니다. 실사 공간에 맞춰 시계를 모델링하고 재질과 조명을 제작한 뒤, 정면 샷과 줌 샷에 합성했습니다.</p></div><dl class="project-facts"><div><dt>작업 기간</dt><dd>1개월</dd></div><div><dt>담당</dt><dd>3D 제작 · 라이팅 · 합성</dd></div><div><dt>도구</dt><dd>Maya · Arnold · Substance 3D Painter · Photoshop · Nuke</dd></div></dl></section><div class="hero">
+  <video id="hero" src="../../assets/media/clocks-final.mp4" poster="assets/reflection-front.webp" autoplay muted loop playsinline aria-label="씬 1 정면 구도 최종 합성"></video>
+  <span class="hero-note">Final · Scene 1</span>
+  <div class="hero-actions"><button id="hero-pause" type="button">일시정지</button><button type="button" data-film="scene1">영상 재생</button></div>
+ </div>
+  <nav class="toc" aria-label="제작과정"><a href="#cleanup-workflow">클린업 과정</a><a href="#cleanup">클린업 비교</a><a href="#environment-3d">3D 환경</a><a href="#clock-models">시계 모델</a><a href="#scene1-passes">씬 1 AOV</a><a href="#scene1-final">씬 1 최종 비교</a><a href="#scene2-passes">씬 2 AOV</a><a href="#scene2-final">씬 2 최종 비교</a><a href="#scene2-finish">씬 2 마무리</a></nav>
+
+  <section id="cleanup-workflow" class="section detail-stage"><div class="section-head"><h2>클린업·그림자 복원 과정</h2><div class="copy"></div></div><ol class="process-flow flow-four" aria-label="제작 흐름"><li><strong>소파 제거</strong><span>벽·바닥의 클린 플레이트 적용</span></li><li><strong>합성 영역 분리</strong><span>인물·신문·커튼의 움직임 유지</span></li><li><strong>그림자 복원</strong><span>마스크와 Multiply로 명암 연결</span></li><li><strong>밝기 조절</strong><span>주변 공간에 맞춰 부분 보정</span></li></ol></section><section id="cleanup" class="section detail-stage">
+   <div class="section-head"><div><p class="eyebrow">Scene 1 · Plate preparation</p><h2>소파를 지우고<br>벽과 바닥을 복원하기</h2></div><div class="copy"><p>인물과 신문, 커튼의 움직임을 유지하며 벽·바닥과 그림자를 복원했습니다.</p></div></div>
+
+   <div class="comparison" aria-label="같은 프레임의 원본과 클린업 결과 비교" data-motion-compare data-motion-before="assets/scene-1-original.mp4" data-motion-after="assets/scene-1-clean.mp4">
+    <img src="assets/scene-1-original-still.webp" alt="소파가 남아 있는 원본, 비교 구간 97프레임">
+    <img class="after" src="assets/scene-1-clean-still.webp" alt="소파 제거 후 벽과 바닥, 그림자를 복원한 결과, 같은 97프레임">
+    <span class="divider"></span><input type="range" min="0" max="100" value="50" aria-label="원본과 클린업 비교 경계">
+   </div>
+   <div class="compare-labels"><span>원본</span><span>클린업 후</span></div>
+  </section><section id="environment-3d" class="section detail-stage"><div class="section-head"><h2>실사 공간에 맞춘 3D 환경</h2><div class="copy"><p>실사 공간과 시계·조명의 배치를 3D로 확인할 수 있습니다.</p></div></div><div class="clock-model-embed"><iframe class="clock-model-frame" data-environment src="../../model/?scene=environment&amp;lang=ko" title="3D 환경" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></section><section id="clock-models" class="section detail-stage"><div class="section-head"><h2>제작한 시계 모델</h2><div class="copy"><p>실사 공간에 맞춰 시계를 모델링하고 재질을 제작했습니다. 창문의 빛을 기준으로 조명을 설정하고 Arnold로 렌더링했습니다.</p></div></div><div class="clock-model-embed"><iframe class="clock-model-frame" src="../../model/?lang=ko" title="시계 3D 모델" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></section><section class="section detail-stage" id="scene1-passes">
+    <div class="section-head"><h2>렌더 패스를 나눠<br>실사의 명암에 맞추기</h2><div class="copy"><p>렌더 패스를 나눠 목재·금속·유리의 명암과 광택을 실사에 맞추고, 접촉부의 그림자를 조정했습니다.</p></div></div>
+    <div class="aov-gallery" data-scene="1" aria-busy="false"><button class="inspect aov-stage" data-inspect="assets/scene-1-beauty.webp" data-title="씬 1 · 원본 CG Beauty"><img src="assets/scene-1-beauty.webp" alt="씬 1 원본 CG Beauty"></button><div class="tabs" aria-label="씬 1 렌더 패스"><button data-pass="beauty" aria-pressed="true">Beauty</button><button data-pass="diffuse" aria-pressed="false">Diffuse</button><button data-pass="specular" aria-pressed="false">Specular</button><button data-pass="transmission" aria-pressed="false">Transmission</button><button data-pass="direct" aria-pressed="false">Direct</button><button data-pass="indirect" aria-pressed="false">Indirect</button><button data-pass="ambientocclusion" aria-pressed="false">AO</button><button data-pass="cryptomatte" aria-pressed="false">Cryptomatte</button></div><p class="aov-copy" aria-live="polite">Beauty · 원본 CG 렌더</p></div>
+
+
+   </section><section class="section detail-stage" id="scene1-final">
+    <div class="section-head"><h2>그림자와 질감으로<br>CG를 공간에 연결하기</h2><div class="copy"><p>CG의 밝기와 그림자를 주변 공간에 맞추고, 노이즈와 그레인을 정리해 실사와 질감을 연결했습니다.</p></div></div>
+
+   <div class="comparison" data-motion-compare data-motion-before="assets/scene-1-original.mp4" data-motion-after="../../assets/media/clocks-final.mp4"><img src="assets/scene-1-original-still.webp" alt="씬 1 원본"><img class="after" src="assets/scene-1-final-still.webp" alt="씬 1 최종본"><span class="divider"></span><input type="range" min="0" max="100" value="50" aria-label="씬 1 원본과 최종 비교 경계"></div><div class="compare-labels"><span>원본</span><span>최종본</span></div></section><section class="section detail-stage" id="scene2-passes">
+    <div class="section-head"><h2>다른 구도에 맞춘<br>렌더와 패스 보정</h2><div class="copy"><p>사선 구도에 맞춘 CG를 렌더하고, 문자판·유리·프레임의 명암을 렌더 패스별로 조정했습니다.</p></div></div>
+
+    <div class="aov-gallery caption-gap" data-scene="2" aria-busy="false"><button class="inspect aov-stage" data-inspect="assets/scene-2-specular.webp" data-title="씬 2 · 원본 Specular 패스"><img loading="eager" src="assets/scene-2-specular.webp" alt="씬 2 Specular 패스"></button><div class="tabs" aria-label="씬 2 렌더 패스"><button data-pass="specular" aria-pressed="true">Specular</button><button data-pass="diffuse" aria-pressed="false">Diffuse</button><button data-pass="transmission_direct" aria-pressed="false">Transmission direct</button><button data-pass="indirect" aria-pressed="false">Indirect</button><button data-pass="beauty" aria-pressed="false">Beauty</button><button data-pass="cryptomatte" aria-pressed="false">Cryptomatte</button></div><p class="aov-copy" aria-live="polite">Specular · 반사 하이라이트</p></div>
+
+   </section><section class="section detail-stage" id="scene2-final">
+    <div class="section-head"><h2>줌은 수동 트래킹,<br>흔들림은 별도 보정</h2><div class="copy"><p>실사 영상의 줌 변화에 맞춰 CG의 크기와 위치를 수동으로 조절하고, 촬영 화면의 잔떨림은 별도로 보정했습니다.</p></div></div>
+    <div class="comparison" aria-label="씬 2 같은 마지막 프레임의 원본과 최종 비교" data-motion-compare data-motion-before="../../assets/media/clocks-second-original.mp4" data-motion-after="../../assets/media/clocks-second-final.mp4"><img loading="eager" src="assets/scene-2-original-last.webp" alt="씬 2 176프레임, 시계 합성 전 원본"><img loading="eager" class="after" src="assets/scene-2-final-last.webp" alt="씬 2 같은 176프레임의 최종 합성"><span class="divider"></span><input type="range" min="0" max="100" value="50" aria-label="씬 2 원본과 최종 비교 경계"></div>
+    <div class="compare-labels"><span>원본</span><span>최종본</span></div>
+
+
+   </section><section class="section detail-stage" id="scene2-finish">
+    <div class="section-head"><h2>전경·초점·움직임까지<br>같은 샷으로 맞추기</h2><div class="copy"><p>전경 인물의 가림 관계를 맞추고, CG의 초점과 움직임·그레인을 실사 영상에 맞춰 마무리했습니다.</p></div></div>
+    <figure><button class="inspect" data-inspect="assets/scene-2-final-last.webp" data-title="씬 2 · 최종 합성, 프레임 176"><img loading="eager" src="assets/scene-2-final-last.webp" alt="왼쪽 벽 시계와 전경 인물, 초점과 질감이 통합된 씬 2 최종 합성"></button><figcaption>씬 2 최종 합성 · 왼쪽 벽의 시계와 오른쪽 전경 인물의 가림 관계, 실사 초점과 질감</figcaption></figure>
+
+    <div class="action-row"><button class="text-button" data-film="scene2">씬 2 화면 가득 재생</button></div>
+   </section>
+  <footer class="closing"><span>Seungeun Kim</span><a class="scroll-link" href="#top">맨 위로</a></footer>
+ </div>
+</main>
+<dialog id="image-dialog" aria-label="이미지 확대"><div class="dialog-head"><span id="image-title"></span><div class="dialog-actions"><button id="zoom-toggle" type="button">원본 크기</button><button data-close type="button">닫기</button></div></div><div class="lightbox-stage"><img id="lightbox" alt=""></div></dialog>
+<dialog id="film-dialog" aria-label="작품 영상 재생"><div class="dialog-head"><span id="film-title"></span><button data-close type="button">닫기</button></div><div class="video-choices" aria-label="비교 영상 단계"></div><div class="video-stage"><video id="film" controls playsinline preload="metadata"></video></div><p class="video-description">전환하면 같은 재생 위치가 유지됩니다.</p></dialog>
+
+<script src="../detail-ui.js?v=26"></script><script src="app.js?v=26"></script><script src="../motion-comparison.js?v=26"></script><script src="translations.js"></script><script src="../detail-common.js?v=26"></script></body></html>

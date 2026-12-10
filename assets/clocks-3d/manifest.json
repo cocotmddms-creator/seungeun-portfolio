@@ -1,0 +1,305 @@
+[
+  {
+    "id": "01",
+    "source": "clock_01_low.fbx",
+    "file": "clock-01/clock-01.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 12,
+    "cutouts": [],
+    "preview": "clock-01/preview.webp",
+    "wireframe": "clock-01/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 21012,
+      "quads": 10438,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "02",
+    "source": "clock_02_low.fbx",
+    "file": "clock-02/clock-02.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 8,
+    "cutouts": [],
+    "preview": "clock-02/preview.webp",
+    "wireframe": "clock-02/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 16608,
+      "quads": 8260,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "03",
+    "source": "clock_03_low.fbx",
+    "file": "clock-03/clock-03.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 5,
+    "cutouts": [],
+    "preview": "clock-03/preview.webp",
+    "wireframe": "clock-03/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 5344,
+      "quads": 2600,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "04",
+    "source": "clock_04_high.fbx",
+    "file": "clock-04/clock-04.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 7,
+    "cutouts": [],
+    "preview": "clock-04/preview.webp",
+    "wireframe": "clock-04/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 15628,
+      "quads": 7732,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "05",
+    "source": "clock_05_high.fbx",
+    "file": "clock-05/clock-05.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 40,
+    "cutouts": [
+      "mtl_handle_long",
+      "mtl_handle_short"
+    ],
+    "preview": "clock-05/preview.webp",
+    "wireframe": "clock-05/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 97203,
+      "quads": 48411,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "06",
+    "source": "clock_06_high.fbx",
+    "file": "clock-06/clock-06.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 20,
+    "cutouts": [
+      "mtl_handle_long",
+      "mtl_hnadle_short"
+    ],
+    "preview": "clock-06/preview.webp",
+    "wireframe": "clock-06/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 60814,
+      "quads": 30194,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "07",
+    "source": "clock_07_high.fbx",
+    "file": "clock-07/clock-07.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 6,
+    "cutouts": [],
+    "preview": "clock-07/preview.webp",
+    "wireframe": "clock-07/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 2332,
+      "quads": 1128,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "08",
+    "source": "clock_08_high.fbx",
+    "file": "clock-08/clock-08.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 6,
+    "cutouts": [
+      "mtl_hnadle_short",
+      "mtl_handel_long"
+    ],
+    "preview": "clock-08/preview.webp",
+    "wireframe": "clock-08/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 3064,
+      "quads": 1488,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "09",
+    "source": "clock_09_high.fbx",
+    "file": "clock-09/clock-09.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 7,
+    "cutouts": [],
+    "preview": "clock-09/preview.webp",
+    "wireframe": "clock-09/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 2060,
+      "quads": 1012,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "10",
+    "source": "clock_10_high.fbx",
+    "file": "clock-10/clock-10.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 11,
+    "cutouts": [],
+    "preview": "clock-10/preview.webp",
+    "wireframe": "clock-10/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 5884,
+      "quads": 2932,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "11",
+    "source": "clock_11_high.fbx",
+    "file": "clock-11/clock-11.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 7,
+    "cutouts": [],
+    "preview": "clock-11/preview.webp",
+    "wireframe": "clock-11/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 2642,
+      "quads": 1288,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "12",
+    "source": "clock_12_high.fbx",
+    "file": "clock-12/clock-12.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 4,
+    "cutouts": [],
+    "preview": "clock-12/preview.webp",
+    "wireframe": "clock-12/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 12710,
+      "quads": 6350,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "13",
+    "source": "clock_13_high.fbx",
+    "file": "clock-13/clock-13.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 5,
+    "cutouts": [],
+    "preview": "clock-13/preview.webp",
+    "wireframe": "clock-13/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 4342,
+      "quads": 2152,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "14",
+    "source": "clock_14_high.fbx",
+    "file": "clock-14/clock-14.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 9,
+    "cutouts": [
+      "mtl_handle_long",
+      "mtl_handel_short"
+    ],
+    "preview": "clock-14/preview.webp",
+    "wireframe": "clock-14/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 22402,
+      "quads": 11148,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "15",
+    "source": "clock_15_high.fbx",
+    "file": "clock-15/clock-15.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 5,
+    "cutouts": [],
+    "preview": "clock-15/preview.webp",
+    "wireframe": "clock-15/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 3088,
+      "quads": 1528,
+      "triangles": 0,
+      "ngons": 0
+    }
+  },
+  {
+    "id": "16",
+    "source": "clock_16_high.fbx",
+    "file": "clock-16/clock-16.gltf",
+    "textured": true,
+    "uv": "map1",
+    "meshes": 13,
+    "cutouts": [
+      "mtl_handle_second",
+      "mtl_handle_short"
+    ],
+    "preview": "clock-16/preview.webp",
+    "wireframe": "clock-16/polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 12846,
+      "quads": 6330,
+      "triangles": 0,
+      "ngons": 0
+    }
+  }
+]

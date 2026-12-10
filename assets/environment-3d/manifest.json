@@ -1,0 +1,18 @@
+[
+  {
+    "id": "room",
+    "source": "main.fbx",
+    "file": "environment.gltf",
+    "textured": false,
+    "cameraName": "camera1",
+    "meshes": 168,
+    "wireframe": "polygon-wire.gltf",
+    "wireframeTopology": {
+      "source": "FBX polygon edges",
+      "edges": 116559,
+      "quads": 57512,
+      "triangles": 56,
+      "ngons": 59
+    }
+  }
+]
