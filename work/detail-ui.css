@@ -187,5 +187,5 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 .project-slide-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;background:#000;z-index:2;pointer-events:none}
 
 /* Start each complete sentence on a new line while allowing natural wrapping. */
-[data-formatted-prose]>.sentence-line{display:block;word-break:keep-all;overflow-wrap:normal;white-space:normal;hyphens:none;text-wrap:pretty}
+[data-formatted-prose]>.sentence-line{display:block;word-break:inherit;overflow-wrap:normal;white-space:normal;hyphens:none;text-wrap:pretty}
 .detail-stage .comparison-hint{width:min(100%,720px);max-width:720px}
