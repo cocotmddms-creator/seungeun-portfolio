@@ -23,7 +23,7 @@
 <nav class="toc" aria-label="제작 과정"><a href="#environment">환경 레이어</a><a href="#projection">3D 프로젝션</a><a href="#character">인물 합성</a><a href="#dust">모래와 깊이</a><a href="#dust-depth">깊이 마스크</a><a href="#dust-source">모래 소스</a><a href="#focus">초점</a><a href="#color">색보정</a></nav>
 
 <section class="section detail-stage" id="environment">
-<div class="section-head"><h2>환경을 레이어로 분리</h2><div class="copy"><p>하늘과 사막, 우주선과 잔해를 포토배싱하고, 공간의 깊이에 따라 여섯 환경 레이어로 분리했습니다.</p></div></div>
+<div class="section-head"><h2>환경을 레이어로 분리</h2><div class="copy"><p>하늘과 사막, 우주선과 잔해 이미지를 조합하고, 공간의 깊이에 따라 여섯 환경 레이어로 분리했습니다.</p></div></div>
 <figure><button class="inspect layer-stage" data-inspect><img id="layer-image" data-asset="environment.webp" width="4096" height="2160" alt="프로젝션에 사용한 여섯 환경 레이어의 조합"></button>
 <div class="layer-control"><label for="layer-select">환경 레이어</label><select id="layer-select" aria-label="PSD 환경 레이어 선택"><option value="environment.webp" data-title="프로젝션에 사용한 여섯 환경 레이어의 조합" selected>전체 환경</option><option value="background_sky.webp" data-title="배경·하늘 레이어">배경·하늘</option><option value="spaceship.webp" data-title="추락한 우주선 레이어">우주선</option><option value="ground_2.webp" data-title="중경 지면 레이어">중경 지면</option><option value="ground_1.webp" data-title="전경 지면 레이어">전경 지면</option><option value="middle_crushed_ship.webp" data-title="중경 잔해 레이어">중경 잔해</option><option value="fore_crushed_ship.webp" data-title="전경 잔해 레이어">전경 잔해</option></select></div><figcaption>Photoshop PSD의 환경 레이어</figcaption></figure>
 </section>
@@ -75,4 +75,4 @@
     <iframe id="showreel-frame" title="Showreel 2026 · Kim Seungeun" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </dialog>
 
-<script src="../detail-ui.js?v=39"></script><script src="app.js?v=40"></script><script src="translations.js"></script><script src="../detail-common.js?v=39"></script><script src="../../home.js?v=41"></script></body></html>
+<script src="../detail-ui.js?v=39"></script><script src="app.js?v=40"></script><script src="translations.js?v=42"></script><script src="../detail-common.js?v=39"></script><script src="../../home.js?v=41"></script></body></html>
