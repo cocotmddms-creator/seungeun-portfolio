@@ -58,7 +58,8 @@
       const locale=document.documentElement.lang||'ko';
       const sentences=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'sentence'}).segment(text)].map(item=>item.segment):text.split(/(?<=[.!?。！？])(?=\s|[^\x00-\x7F])/u);
       const fragment=document.createDocumentFragment();
-      sentences.forEach(sentence=>{const line=document.createElement('span');line.className='sentence-line';line.textContent=sentence;fragment.append(line);});
+      const meaningUnits=sentences.flatMap(sentence=>sentence.split(/(?<=[,、，])(?=\s|[^\d])/u));
+      meaningUnits.forEach(sentence=>{const line=document.createElement('span');line.className='sentence-line';line.textContent=sentence;fragment.append(line);});
       paragraph.replaceChildren(fragment);paragraph.dataset.formattedProse='';
       memory.rendered=text;proseMemory.set(paragraph,memory);
     });
