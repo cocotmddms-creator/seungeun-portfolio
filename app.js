@@ -52,7 +52,7 @@ function readRoute(){
  return {view:path==='contact'?'about':path==='about'?'about':'home',index:selected};
 }
 function navigate(view,index=selected,{push=true,restore=false}={}){
- if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=45`);return;}
+ if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=46`);return;}
  if(currentView==='detail')detailScroll.set(detailIndex,window.scrollY);
  if(currentView===view&&(view!=='detail'||detailIndex===index))return;
  stopComparison();comparisonToken++;secondComparison?.reset();
@@ -126,7 +126,7 @@ function buildProcess(){
   else if(step.groups)media=step.groups.map(group=>`<div class="case-substep"><div class="case-copy"><h4>${escapeHTML(group.title)}</h4>${group.body.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}</div>${processImages(group.images,group)}</div>`).join('');
   else media=processImages(step.images,step);
   if(projects[detailIndex].id==='fx'&&step.images?.some(([src])=>src.includes('process-fx-elements-detail'))){
-    media='<div class="fx-process-grid">'+['fx_ex','confetti','fx_spark','38_comp'].map(file=>`<video src="assets/media/fx-process/${file}.mp4" aria-label="${escapeHTML({fx_ex:'Explosion',confetti:'Confetti',fx_spark:'Sparks','38_comp':'Composite'}[file])}" autoplay muted loop playsinline preload="metadata"></video>`).join('')+'</div>';
+    media='<div class="fx-process-grid">'+['fx_ex','confetti','fx_spark','38_comp'].map(file=>`<video src="assets/media/fx-process/${file}-cropped.mp4" aria-label="${escapeHTML({fx_ex:'Explosion',confetti:'Confetti',fx_spark:'Sparks','38_comp':'Composite'}[file])}" autoplay muted loop playsinline preload="metadata"></video>`).join('')+'</div>';
   }
   if(step.extra==='rotoVideos')media=`<div class="process-pair roto-process-pair">${[['roto-splines-v008',t().splines,'splines'],['roto-matte',t().alpha,'alpha']].map(([file,label,kind])=>`<figure class="case-figure"><div class="roto-process-frame"><video class="roto-process-video roto-process-${kind}" src="${asset(file)}" poster="${poster(file)}" aria-label="${escapeHTML(label)}" autoplay muted loop playsinline preload="metadata"></video></div><figcaption>${escapeHTML(label)}</figcaption></figure>`).join('')}</div>`;
   return `<section id="process-${projects[detailIndex].id}-${index}" class="case-step detail-stage reveal">${words}${media}</section>`;
@@ -182,7 +182,7 @@ function updateCopy(){
   $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
   for(const [id,index] of [['previous-project',previous],['next-project',next]]){
     const project=projects[index].id;
-    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=45`:`?lang=${language}&v=45#work/${project}`;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=46`:`?lang=${language}&v=46#work/${project}`;
   }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
