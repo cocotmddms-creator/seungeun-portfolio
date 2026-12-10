@@ -2,10 +2,6 @@ const assetUrl = path => path;
 const $ = (s, n = document) => n.querySelector(s);
 const $$ = (s, n = document) => [...n.querySelectorAll(s)];
 const hero = $('#hero');
-const heroPause = $('#hero-pause');
-heroPause.addEventListener('click', () => hero.paused ? hero.play().catch(()=>{}) : hero.pause());
-hero.addEventListener('play', () => heroPause.textContent = '일시정지');
-hero.addEventListener('pause', () => heroPause.textContent = '재생');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) hero.pause();
 
 $$('.comparison').forEach(n => {

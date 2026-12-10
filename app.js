@@ -154,7 +154,7 @@ function buildDetail(){
  $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-tools').textContent=projects[detailIndex].tools;
  $('#detail-position').textContent=`${detailIndex+1} / ${projects.length}`;
  $('#detail-preview').poster=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-preview').src=playbackAsset(projects[detailIndex].file);$('#detail-preview').dataset.startTime=String(finalPlaybackStart(projects[detailIndex].file));$('#detail-preview').loop=finalPlaybackStart(projects[detailIndex].file)===0;
- $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().play}`);
+ $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
  buildProcess();$('#comparison-wipe').value='50';updateWipe();
  window.DetailOverview.enter();
 }
@@ -168,7 +168,7 @@ function updateCopy(){
  updateGallery();
  if(currentView==='detail'){
   window.DetailProjectNavigation.mount($('#detail-play'),projects[detailIndex].id,language);
-  $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().play}`);
+  $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
   const pairs=projects[detailIndex].comparisons;
   if(pairs.length){
    $('#stage-label').hidden=pairs.length<=1;

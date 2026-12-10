@@ -4,10 +4,8 @@ const mediaAliases={"final.mp4": "../../assets/media/matte-final.mp4"};
 const assetUrl=n=>mediaAliases[n]||(ASSETS?ASSETS[n]:'assets/'+n);
 for(const el of document.querySelectorAll('[data-asset]'))el.src=assetUrl(el.dataset.asset);
 for(const el of document.querySelectorAll('[data-poster]'))el.poster=assetUrl(el.dataset.poster);
-const hero=document.querySelector('#hero-video'),pause=document.querySelector('#hero-pause');
-function updatePause(){pause.textContent=hero.paused?'재생':'일시정지';pause.setAttribute('aria-label','미리보기 '+(hero.paused?'재생':'일시정지'));}
-hero.addEventListener('pause',updatePause);hero.addEventListener('play',updatePause);pause.addEventListener('click',()=>hero.paused?hero.play().catch(()=>{}):hero.pause());
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.autoplay=false;hero.pause();}else hero.play().catch(updatePause);
+const hero=document.querySelector('#hero-video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.autoplay=false;hero.pause();}else hero.play().catch(()=>{});
 document.querySelector('#layer-select').addEventListener('change',event=>{const option=event.target.selectedOptions[0],im=document.querySelector('#layer-image');im.src=assetUrl(option.value);im.alt=option.dataset.title;});
 document.querySelectorAll('[data-comparison]').forEach(el=>el.querySelector('input').addEventListener('input',e=>el.style.setProperty('--split',e.target.value+'%')));
 const focusFiles={full:['stage-13.webp','stage-14.webp'],character:['focus-character-before.webp','focus-character-after.webp'],foreground:['focus-foreground-before.webp','focus-foreground-after.webp']};

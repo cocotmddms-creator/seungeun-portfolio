@@ -5,10 +5,8 @@ const mediaAliases={"text-original.mp4": "../../assets/media/text-original.mp4",
 const assetUrl=n=>mediaAliases[n]||(ASSETS?ASSETS[n]:'assets/'+n);
 for(const el of document.querySelectorAll('[data-asset]'))el.src=assetUrl(el.dataset.asset);
 for(const el of document.querySelectorAll('[data-poster]'))el.poster=assetUrl(el.dataset.poster);
-const hero=document.querySelector('#hero-video'),pause=document.querySelector('#hero-pause');
-function updatePause(){pause.textContent=hero.paused?'재생':'일시정지';pause.setAttribute('aria-label','미리보기 '+(hero.paused?'재생':'일시정지'));}
-hero.addEventListener('pause',updatePause);hero.addEventListener('play',updatePause);pause.addEventListener('click',()=>hero.paused?hero.play().catch(()=>{}):hero.pause());
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.autoplay=false;hero.pause();}else hero.play().catch(updatePause);
+const hero=document.querySelector('#hero-video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){hero.autoplay=false;hero.pause();}else hero.play().catch(()=>{});
 document.querySelectorAll('[data-comparison]').forEach(el=>el.querySelector('input').addEventListener('input',e=>el.style.setProperty('--split',e.target.value+'%')));
 document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let side=b.dataset.scene==='side',f=side?'280':'001',name=side?'측면':'정면';let before=document.querySelector('#compare-before'),after=document.querySelector('#compare-after');before.src=assetUrl('original-'+f+'.webp');after.src=assetUrl('final-'+f+'.webp');before.alt=name+' 구도의 한국어 원본';after.alt=name+' 구도의 일본어 교체 최종본';document.querySelector('#compare-caption').textContent=name+' 구도 · 동일 프레임 비교. 경계선을 움직여 확인할 수 있습니다.';}));
 let caseGeneration=0;
