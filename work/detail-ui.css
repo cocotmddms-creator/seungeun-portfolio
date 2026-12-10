@@ -173,3 +173,12 @@ body[data-view=detail] .detail-summary.reveal,body[data-view=detail] #detail-pla
 .rotation-frame{container-type:size}
 .rotation-frame:has(>.rotate-left){display:grid;place-items:center;overflow:hidden}
 .rotation-frame>.rotate-left{width:calc(100cqh - 16px)!important;height:calc(100cqw - 16px)!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:rotate(-90deg)}
+
+#detail-play #detail-preview{width:100%;height:100%;object-fit:contain;display:block}
+#detail-play:has(#detail-preview) :is(#detail-poster,.play-mark,.play-label){display:none}
+
+.detail-document .hero,body[data-view=detail] .detail-hero{overflow:hidden}
+.detail-stage.reveal{opacity:1;transform:none;transition:none}
+.fx-process-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;aspect-ratio:16/9;margin-inline:auto;background:#000}
+.fx-process-grid video{display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:16/9;object-fit:contain;background:#000}
+@media(prefers-reduced-motion:reduce){.detail-stage *{scroll-behavior:auto}}

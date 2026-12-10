@@ -124,6 +124,9 @@ function buildProcess(){
   if(step.type==='model')media=`<div class="model-embed"><iframe src="model/?lang=${language}" title="${escapeHTML(step.title)}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div><a class="model-link" href="model/?lang=${language}" target="_blank" rel="noopener">${launch}</a>`;
   else if(step.groups)media=step.groups.map(group=>`<div class="case-substep"><div class="case-copy"><h4>${escapeHTML(group.title)}</h4>${group.body.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}</div>${processImages(group.images,group)}</div>`).join('');
   else media=processImages(step.images,step);
+  if(projects[detailIndex].id==='fx'&&step.images?.some(([src])=>src.includes('process-fx-elements-detail'))){
+    media='<div class="fx-process-grid">'+['fx_ex','confetti','fx_spark','38_comp'].map(file=>`<video src="assets/media/fx-process/${file}.mp4" aria-label="${escapeHTML({fx_ex:'Explosion',confetti:'Confetti',fx_spark:'Sparks','38_comp':'Composite'}[file])}" autoplay muted loop playsinline preload="metadata"></video>`).join('')+'</div>';
+  }
   if(step.extra==='rotoVideos')media=`<div class="process-pair roto-process-pair">${[['roto-splines-v008',t().splines,'splines'],['roto-matte',t().alpha,'alpha']].map(([file,label,kind])=>`<figure class="case-figure"><div class="roto-process-frame"><video class="roto-process-video roto-process-${kind}" src="${asset(file)}" poster="${poster(file)}" aria-label="${escapeHTML(label)}" autoplay muted loop playsinline preload="metadata"></video></div><figcaption>${escapeHTML(label)}</figcaption></figure>`).join('')}</div>`;
   return `<section id="process-${projects[detailIndex].id}-${index}" class="case-step detail-stage reveal">${words}${media}</section>`;
  }).join('');
@@ -150,6 +153,7 @@ function buildDetail(){
  if(detailIndex===2)secondComparison.load('clocks-second-original','clocks-second-final');
  $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-tools').textContent=projects[detailIndex].tools;
  $('#detail-position').textContent=`${detailIndex+1} / ${projects.length}`;
+ $('#detail-preview').poster=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-preview').src=playbackAsset(projects[detailIndex].file);$('#detail-preview').dataset.startTime=String(finalPlaybackStart(projects[detailIndex].file));$('#detail-preview').loop=finalPlaybackStart(projects[detailIndex].file)===0;
  $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().play}`);
  buildProcess();$('#comparison-wipe').value='50';updateWipe();
  window.DetailOverview.enter();
@@ -190,7 +194,7 @@ async function loadComparison(index,preserve=true){
   await Promise.all([loadVideo(before,pair.before),loadVideo(after,pair.after)]);
   if(token!==comparisonToken||currentView!=='detail')return;
   comparisonDuration=Math.min(before.duration,after.duration);after.currentTime=Math.min(oldTime,Math.max(0,comparisonDuration-.05));syncComparison(true);
-  $('#comparison-seek').max=String(comparisonDuration);$('#comparison-seek').disabled=false;$('#comparison-toggle').disabled=false;$('#comparison-status').hidden=true;updateCopy();
+  $('#comparison-seek').max=String(comparisonDuration);$('#comparison-seek').disabled=false;$('#comparison-toggle').disabled=false;$('#comparison-status').hidden=true;updateCopy();comparisonAutoplay.refresh();
  }catch{if(token===comparisonToken){$('#comparison-status').textContent=t().videoError;$('#comparison-status').hidden=false;}}
 }
 function syncComparison(force=false){
@@ -312,3 +316,6 @@ const initialRoute=readRoute();navigate(initialRoute.view,initialRoute.index,{pu
 projects.forEach(p=>{const img=new Image();img.src=poster(p.galleryPoster||p.poster||p.id);});
 
 startOpening();
+
+const comparisonAutoplay=window.observeVideoPlayback($('#comparison-frame'),()=>comparisonDuration&&$('#comparison-after').paused?toggleComparison():undefined,stopComparison);
+$('#detail-preview').addEventListener('ended',()=>{const video=$('#detail-preview');const start=Number(video.dataset.startTime||0);if(start>0){video.currentTime=start;if(currentView==='detail'&&!document.hidden)video.play().catch(()=>{});}});

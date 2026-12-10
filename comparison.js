@@ -8,6 +8,7 @@ class SyncedComparison {
   this.clip=find('before-clip');this.wipe=find('wipe');this.divider=find('divider');
   this.toggle=find('toggle');this.seek=find('seek');this.time=find('time');this.status=find('status');
   this.duration=0;this.token=0;
+  this.autoplay=window.observeVideoPlayback(this.after.closest('.comparison-frame'),()=>this.duration&&this.after.paused?this.playOrPause():undefined,()=>this.stop());
   this.wipe.addEventListener('input',()=>this.updateWipe());
   this.toggle.addEventListener('click',()=>this.playOrPause());
   this.scrubber=window.attachPlaybackScrubber(this.seek,{
@@ -31,7 +32,7 @@ class SyncedComparison {
    if(token!==this.token)return;
    this.duration=Math.min(this.before.duration,this.after.duration);
    this.after.currentTime=0;this.sync(true);this.seek.max=String(this.duration);
-   this.toggle.disabled=false;this.status.hidden=true;this.updateText();
+   this.toggle.disabled=false;this.status.hidden=true;this.updateText();this.autoplay.refresh();
   }catch{if(token===this.token){this.status.textContent=this.getLabels().videoError;this.status.hidden=false;}}
  }
  sync(force=false){

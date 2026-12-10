@@ -36,6 +36,7 @@
       root.motionComparison=this;this.draw();instances.push(this);
       this.preloader=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){this.preloader.disconnect();this.prepare();}},{rootMargin:'200px'});
       this.preloader.observe(this.shell);
+      this.autoplay=window.observeVideoPlayback(this.shell,()=>this.after.paused&&!this.scrubber.active?this.toggle():undefined,()=>this.pause());
     }
     video(after){const v=document.createElement('video');v.className='motion-video'+(!this.pair&&after?' motion-video-after':'');v.muted=true;v.playsInline=true;v.preload='none';v.setAttribute('disablepictureinpicture','');return v;}
     source(v,src){
@@ -59,8 +60,6 @@
       if(!this.after.paused){this.pause();return;}
       try{
         if(!await this.prepare())return;
-        for(const other of instances)if(other!==this)other.pause();
-        document.querySelectorAll('video').forEach(v=>{if(v!==this.before&&v!==this.after)v.pause();});
         if(this.after.currentTime>=this.duration-.04)this.after.currentTime=Number(this.root.dataset.motionStart||0);
         this.sync(true);
         await window.waitForMediaSeek([this.before,this.after]);
@@ -73,7 +72,7 @@
     syncLoop(){cancelAnimationFrame(this.raf);if(this.after.paused)return;if(this.after.currentTime>=this.duration){this.pause();this.after.currentTime=this.before.currentTime=Math.max(0,this.duration-.001);return;}this.sync();this.raf=requestAnimationFrame(()=>this.syncLoop());}
     pause(){this.before.pause();this.after.pause();cancelAnimationFrame(this.raf);this.draw();}
     failed(){this.pause();this.playButton.disabled=false;this.status.hidden=false;this.status.textContent=labels().error;}
-    async reset(before,after,start=0,end=0){this.pause();this.scrubber.cancel();++this.token;this.ready=false;this.duration=0;this.root.dataset.motionBefore=before;this.root.dataset.motionAfter=after;this.root.dataset.motionStart=String(start);this.root.dataset.motionEnd=String(end);this.seek.min='0';this.root.classList.remove('motion-started');this.seek.disabled=true;this.seek.value='0';this.status.hidden=true;this.draw();if(this.loading)await this.loading;await this.prepare();}
+    async reset(before,after,start=0,end=0){this.pause();this.scrubber.cancel();++this.token;this.ready=false;this.duration=0;this.root.dataset.motionBefore=before;this.root.dataset.motionAfter=after;this.root.dataset.motionStart=String(start);this.root.dataset.motionEnd=String(end);this.seek.min='0';this.root.classList.remove('motion-started');this.seek.disabled=true;this.seek.value='0';this.status.hidden=true;this.draw();if(this.loading)await this.loading;await this.prepare();this.autoplay.refresh();}
     draw(){const t=labels(),playing=!this.after.paused;if(this.drawnPlaying!==playing){this.drawnPlaying=playing;this.playButton.innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>';}const playLabel=playing?t.pause:t.play;if(this.playButton.getAttribute('aria-label')!==playLabel)this.playButton.setAttribute('aria-label',playLabel);if(this.seek.getAttribute('aria-label')!==t.seek)this.seek.setAttribute('aria-label',t.seek);const expandLabel=this.shell.classList.contains('motion-expanded')?t.close:t.expand;if(this.expandButton.textContent!==expandLabel)this.expandButton.textContent=expandLabel;const start=this.ready?Number(this.seek.min):0;const stamp=`${time(this.ready?(this.scrubber?.active?Number(this.seek.value):this.after.currentTime)-start:0)} / ${time(this.ready?this.duration-start:0)}`;if(this.stamp.textContent!==stamp)this.stamp.textContent=stamp;if(this.ready)this.scrubber?.update(this.after.currentTime);}
     async expand(){
       if(this.shell.classList.contains('motion-expanded')){
