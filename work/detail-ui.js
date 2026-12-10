@@ -27,7 +27,7 @@
     return `${String(Math.floor(ticks/6000)).padStart(2,'0')}:${String(Math.floor(ticks/100)%60).padStart(2,'0')}.${String(ticks%100).padStart(2,'0')}`;
   };
   const projectOrder=['matte','text','clocks','roto','fx'];
-  window.DetailProjectNavigation={mount(hero,project,language='ko'){
+  window.DetailProjectNavigation={names:{"matte": "Matte Painting", "text": "Text Replacement", "clocks": "CG Integration", "roto": "Rotoscoping", "fx": "FX Compositing"},mount(hero,project,language='ko'){
     const index=projectOrder.indexOf(project);if(index<0||!hero)return;
     let host=hero;
     if(hero.tagName==='BUTTON'){
@@ -40,7 +40,7 @@
       let link=host.querySelector(`.project-arrow-${side}`);
       if(!link){link=document.createElement('a');link.className=`project-arrow project-arrow-${side}`;link.dataset.noTranslate='';link.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${delta<0?'m20 6-10 10 10 10':'m12 6 10 10-10 10'}"/></svg>`;host.append(link);}
       const base=standalone?'../../':'./';
-      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=43`:`${base}?lang=${language}&v=43#work/${destination}`;
+      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=44`:`${base}?lang=${language}&v=44#work/${destination}`;
       const words={ko:['이전 작품','다음 작품'],ja:['前の作品','次の作品'],en:['Previous project','Next project']}[language]||['Previous project','Next project'];
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }

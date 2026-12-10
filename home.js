@@ -49,22 +49,36 @@
   const scrollToWork=()=>{if(location.hash==='#work')requestAnimationFrame(()=>document.querySelector('#home-work').scrollIntoView({behavior:'instant',block:'start'}));};
   window.addEventListener('hashchange',scrollToWork);scrollToWork();
 
-  // Each visit to the home hero advances to Work after five idle seconds.
-  let homeScrollTimer=0;
+  // Each visit to the home hero advances to Work after five seconds.
+  let homeScrollTimer=0,homeScrollFrame=0;
+  const stopHomePreview=()=>{cancelAnimationFrame(homeScrollFrame);homeScrollFrame=0;};
+  const revealWorkPreview=()=>{
+    const from=scrollY,target=Math.max(0,gallery.offsetTop+gallery.offsetHeight-innerHeight*.4);
+    if(reducedMotion()){window.scrollTo({top:target,behavior:'instant'});return;}
+    const started=performance.now();
+    const step=now=>{
+      const progress=Math.min(1,(now-started)/1400);
+      const eased=(1-Math.cos(Math.PI*progress))/2;
+      window.scrollTo({top:from+(target-from)*eased,behavior:'instant'});
+      homeScrollFrame=progress<1?requestAnimationFrame(step):0;
+    };
+    homeScrollFrame=requestAnimationFrame(step);
+  };
   const cancelHomeScroll=()=>{clearTimeout(homeScrollTimer);homeScrollTimer=0;};
   const scheduleHomeScroll=()=>{
-    cancelHomeScroll();
+    cancelHomeScroll();stopHomePreview();
     if(document.body.dataset.view!=='home'||location.hash==='#work'||scrollY>1||document.hidden||document.querySelector('dialog[open]'))return;
     homeScrollTimer=setTimeout(()=>{
       homeScrollTimer=0;
       if(document.body.dataset.view==='home'&&scrollY<=1&&!document.hidden&&!document.querySelector('dialog[open]')){
-        document.querySelector('#home-work').scrollIntoView({behavior:reducedMotion()?'instant':'smooth',block:'start'});
+        revealWorkPreview();
       }
     },5000);
   };
   new MutationObserver(()=>requestAnimationFrame(scheduleHomeScroll)).observe(document.body,{attributes:true,attributeFilter:['data-view']});
   window.addEventListener('scroll',cancelHomeScroll,{passive:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHomeScroll();});
+  for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,stopHomePreview,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelHomeScroll();stopHomePreview();}});
   document.addEventListener('click',event=>{
     if(event.target.closest('[data-home],[data-menu-home]'))requestAnimationFrame(scheduleHomeScroll);
     else if(event.target.closest('#site-menu-toggle,#menu-work,#menu-showreel,[data-route]'))cancelHomeScroll();

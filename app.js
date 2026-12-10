@@ -16,6 +16,8 @@ const projects=[
  {id:'roto',file:'roto-final',tools:'Nuke',comparisons:[{before:'roto-compare-original',after:'roto-compare-final',label:'original',ratio:2/3}]},
  {id:'fx',file:'fx-final-4k',poster:'fx-4k',galleryFile:'fx-gallery-4k',galleryPoster:'fx-gallery-4k',tools:'Unreal Engine / Nuke / Photoshop',comparisons:[{before:'fx-original-native',after:'fx-final-4k',label:'original'}]}
 ];
+Object.values(copy).forEach(locale=>{locale.categories=projects.map(project=>window.DetailProjectNavigation.names[project.id]);});
+document.querySelectorAll('[data-home-project]').forEach(link=>{link.textContent=window.DetailProjectNavigation.names[projects[Number(link.dataset.homeProject)].id];});
 $('#gallery-pagination').innerHTML=projects.map((project,index)=>`<button type="button" class="gallery-dot" data-project-index="${index}"><span aria-hidden="true"></span></button>`).join('');
 let language='ko';try{const stored=localStorage.getItem('sk-language');if(copy[stored])language=stored;}catch{}
 const queryLanguage=new URLSearchParams(location.search).get('lang');if(copy[queryLanguage])language=queryLanguage;
@@ -51,7 +53,7 @@ function readRoute(){
  return {view:path==='contact'?'about':path==='about'?'about':'home',index:selected};
 }
 function navigate(view,index=selected,{push=true,restore=false}={}){
- if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=43`);return;}
+ if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=44`);return;}
  if(currentView==='detail')detailScroll.set(detailIndex,window.scrollY);
  if(currentView===view&&(view!=='detail'||detailIndex===index))return;
  stopComparison();comparisonToken++;secondComparison?.reset();
@@ -180,7 +182,7 @@ function updateCopy(){
   $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
   for(const [id,index] of [['previous-project',previous],['next-project',next]]){
     const project=projects[index].id;
-    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=43`:`?lang=${language}&v=43#work/${project}`;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=44`:`?lang=${language}&v=44#work/${project}`;
   }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
