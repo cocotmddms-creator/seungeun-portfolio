@@ -16,7 +16,7 @@
       const previous=order[(order.indexOf(project)+order.length-1)%order.length];
       for(const [side,destination] of [['previous',previous],['next',next]]){
         const link=footer.querySelector(`.detail-${side}-work`);
-        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=48`:`../../?lang=${lang}&v=48#work/${destination}`;
+        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=49`:`../../?lang=${lang}&v=49#work/${destination}`;
         const labels=side==='previous'?{ko:'이전 작품',ja:'前の作品',en:'Previous project'}:{ko:'다음 작품',ja:'次の作品',en:'Next project'};
         link.querySelector('span').textContent=labels[lang];link.querySelector('strong').textContent=categories[lang][order.indexOf(destination)];
       }
@@ -81,7 +81,7 @@
       a.href='?lang='+a.dataset.detailLang+location.hash;
       if(a.dataset.detailLang===lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
-    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=48#home`);
+    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=49#home`);
   }
   let scheduled=false;
   const observer=new MutationObserver(()=>{
@@ -96,15 +96,6 @@
     observer.disconnect();translatePage();watch();
   }));
   translatePage();watch();
-  function back(){location.assign(`../../?lang=${lang}&project=${project}&v=48#home`);}
-  let amount=0,last=0;
-  window.addEventListener('wheel',e=>{
-    if(e.ctrlKey||document.querySelector('dialog[open]')||e.deltaY>=0||scrollY>1){amount=0;return;}
-    const now=performance.now();if(now-last>180)amount=0;last=now;
-    amount+=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
-    if(amount>=70){e.preventDefault();back();}
-  },{passive:false});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))back();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause());});
   // Preserve work-specific fullscreen playback in browsers that support it.
   document.addEventListener('click',e=>{
