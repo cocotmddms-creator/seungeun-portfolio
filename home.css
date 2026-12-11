@@ -101,3 +101,6 @@ body header.site-header .language-nav a{color:#aaa}body header.site-header .lang
 }
 @media(hover:none),(pointer:coarse){.work-hover-preview{display:none}}
 @media(prefers-reduced-motion:reduce){.work-hover-preview,.work-hover-preview img,.compositing-links button{transition:none}}
+
+.tool-category{margin-top:23px}.work-tree:has(details[open]) .compositing-category:not([open]) summary{color:#999}.compositing-category[open]+.tool-category{margin-top:42px}
+.compositing-links a{font:inherit;text-align:left;transition:color 180ms ease}.compositing-links.has-preview a{color:#888}.compositing-links.has-preview a:is(:hover,:focus-visible){color:#fff}

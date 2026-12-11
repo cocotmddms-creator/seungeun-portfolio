@@ -16,6 +16,10 @@ const projects=[
  {id:'roto',file:'roto-final',tools:'Nuke',comparisons:[{before:'roto-compare-original',after:'roto-compare-final',label:'original',ratio:2/3}]},
  {id:'fx',file:'fx-final-4k',poster:'fx-4k',galleryFile:'fx-gallery-4k',galleryPoster:'fx-gallery-4k',tools:'Unreal Engine / Nuke / Photoshop',comparisons:[{before:'fx-original-native',after:'fx-final-4k',label:'original'}]}
 ];
+projects.forEach(project=>{project.galleryFile='home-previews/'+project.id;});
+const gallerySequence=[0,2,4,1,3];
+const galleryClipMilliseconds=1600;
+let galleryAdvanceTimer=0;
 Object.entries(copy).forEach(([language,locale])=>{locale.categories=projects.map(project=>window.DetailProjectNavigation.names[language][project.id]);});
 $('#gallery-pagination').innerHTML=projects.map((project,index)=>`<button type="button" class="gallery-dot" data-project-index="${index}"><span aria-hidden="true"></span></button>`).join('');
 let language='ko';try{const stored=localStorage.getItem('sk-language');if(copy[stored])language=stored;}catch{}
@@ -24,6 +28,7 @@ const t=()=>copy[language];
 const timecode=window.formatPlaybackTime;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let selected=Math.max(0,projects.findIndex(p=>p.id===new URLSearchParams(location.search).get('project'))),detailIndex=0,currentView='',galleryToken=0,comparisonToken=0,comparisonIndex=0,comparisonDuration=0;
+let comparisonPlaybackToken=0;
 let wheelGuard=0,wheelAmount=0,wheelLast=0,ignoreClickUntil=0;
 let returnWheelAmount=0,returnWheelLast=0;
 let playerFocus=null,closingPlayer=false,enteredFullscreen=false,secondComparison=null,comparisonRAF=0;
@@ -38,6 +43,7 @@ function syncProcessPlayback(){
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -15px 0px'});
 function observeContent(reset=false){document.querySelectorAll('.reveal').forEach(el=>{if(reset)el.classList.remove('is-visible');if(!el.classList.contains('is-visible'))observer.observe(el);});}
 function stopComparison(){
+ comparisonPlaybackToken++;
  cancelAnimationFrame(comparisonRAF);
  $('#comparison-before').pause();$('#comparison-after').pause();secondComparison?.stop();updateComparisonControls();
 }
@@ -52,7 +58,7 @@ function readRoute(){
  return {view:path==='contact'?'about':path==='about'?'about':'home',index:selected};
 }
 function navigate(view,index=selected,{push=true,restore=false}={}){
- if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=47`);return;}
+ if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=48`);return;}
  if(currentView==='detail')detailScroll.set(detailIndex,window.scrollY);
  if(currentView===view&&(view!=='detail'||detailIndex===index))return;
  stopComparison();comparisonToken++;secondComparison?.reset();
@@ -74,10 +80,16 @@ function navigate(view,index=selected,{push=true,restore=false}={}){
  updateCopy();observeContent(true);
 }
 function openDetail(){if(currentView!=='home'||openingActive)return;navigate('detail',selected);wheelGuard=performance.now()+430;}
+function stopGalleryAdvance(){clearTimeout(galleryAdvanceTimer);galleryAdvanceTimer=0;}
+function queueGalleryAdvance(){
+ const video=$('#gallery-video');
+ if(galleryAdvanceTimer||currentView!=='home'||document.hidden||video.paused||video.readyState<3||$('#gallery').classList.contains('is-changing'))return;
+ galleryAdvanceTimer=setTimeout(()=>{galleryAdvanceTimer=0;if(currentView==='home'&&!document.hidden&&!video.paused)moveGallery(1);},galleryClipMilliseconds);
+}
 function syncGalleryPlayback(){
  syncProcessPlayback();
  const video=$('#gallery-video');
- if(currentView==='home'&&window.scrollY<innerHeight&&!$('#fullscreen-player').open&&!$('#showreel-dialog').open&&!document.hidden){video.muted=true;video.play().catch(()=>{});}else video.pause();
+ if(currentView==='home'&&window.scrollY<innerHeight&&!$('#fullscreen-player').open&&!$('#showreel-dialog').open&&!document.hidden){video.muted=true;video.play().then(queueGalleryAdvance).catch(()=>{});}else{stopGalleryAdvance();video.pause();}
 }
 function updateGallery(){
  const p=projects[selected],video=$('#gallery-video'),file=p.galleryFile||p.file;
@@ -94,11 +106,14 @@ function updateGallery(){
  syncGalleryPlayback();
 }
 function moveGallery(delta){
- selectGallery((selected+delta+projects.length)%projects.length,delta);
+ if($('#gallery').classList.contains('is-changing'))return;
+ const position=gallerySequence.indexOf(selected);
+ selectGallery(gallerySequence[(position+delta+gallerySequence.length)%gallerySequence.length],delta);
 }
 function selectGallery(index,direction=index-selected){
  if(currentView!=='home'||openingActive)return;
  if(index===selected)return;
+ stopGalleryAdvance();
  selected=index;
  const token=++galleryToken,gallery=$('#gallery');gallery.style.setProperty('--slide-shift',`${direction>0?14:-14}px`);gallery.classList.add('is-changing');
  window.setTimeout(()=>{
@@ -160,6 +175,7 @@ function buildDetail(){
  window.DetailOverview.enter();
 }
 function updateCopy(){
+ document.querySelectorAll('[data-home-tool]').forEach(link=>{const url=new URL(link.getAttribute('href'),location.href);url.searchParams.set('lang',language);link.href=url.href;});
  document.querySelectorAll('[data-home-project]').forEach(link=>{link.textContent=t().categories[Number(link.dataset.homeProject)];});
  document.documentElement.lang=language;
  document.title=`SEUNGEUN KIM — ${currentView==='detail'?t().categories[detailIndex]:'Compositing Portfolio'}`;
@@ -182,7 +198,7 @@ function updateCopy(){
   $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
   for(const [id,index] of [['previous-project',previous],['next-project',next]]){
     const project=projects[index].id;
-    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=47`:`?lang=${language}&v=47#work/${project}`;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=48`:`?lang=${language}&v=48#work/${project}`;
   }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
@@ -213,8 +229,19 @@ function updateWipe(){const value=Number($('#comparison-wipe').value);$('#compar
 function updateComparisonControls(){const a=$('#comparison-after'),seek=$('#comparison-seek');const toggle=$('#comparison-toggle'),state=String(a.paused);if(toggle.dataset.paused!==state){toggle.dataset.paused=state;toggle.innerHTML=a.paused?playSVG:pauseSVG;}$('#comparison-toggle').setAttribute('aria-label',a.paused?t().comparePlay:t().pause);seek.scrubber?.update(a.currentTime);$('#comparison-time').textContent=`${timecode(seek.scrubber?.active?Number(seek.value):a.currentTime)} / ${timecode(comparisonDuration)}`;}
 async function toggleComparison(){
  const a=$('#comparison-after'),b=$('#comparison-before');secondComparison?.stop();if(!a.paused){stopComparison();return;}
+ const request=++comparisonPlaybackToken;
  if(a.currentTime>=comparisonDuration-.06)a.currentTime=0;syncComparison(true);
- try{await window.waitForMediaSeek([a,b]);if($('#comparison-seek').scrubber?.active)return;await Promise.all([a.play(),b.play()]);followComparison();}catch{stopComparison();$('#comparison-status').textContent=t().videoError;$('#comparison-status').hidden=false;}
+ try{
+  await window.waitForMediaSeek([a,b]);
+  if(request!==comparisonPlaybackToken||$('#comparison-seek').scrubber?.active)return;
+  await Promise.all([a.play(),b.play()]);
+  if(request!==comparisonPlaybackToken)return;
+  $('#comparison-status').hidden=true;followComparison();
+ }catch(error){
+  // Leaving a section can interrupt play(); that is not a media failure.
+  if(request!==comparisonPlaybackToken||error.name==='AbortError')return;
+  stopComparison();$('#comparison-status').textContent=t().videoError;$('#comparison-status').hidden=false;
+ }
  updateComparisonControls();
 }
 function openPlayer(file,isReel=false,label=null){
@@ -249,7 +276,9 @@ document.addEventListener('click',event=>{
 });
 $('#lightbox-zoom').addEventListener('click',()=>{const zoomed=$('#image-lightbox').classList.toggle('is-zoomed');$('#lightbox-zoom').setAttribute('aria-pressed',String(zoomed));$('#lightbox-zoom').textContent=zoomed?{ko:'화면 맞춤',ja:'全体表示',en:'Fit'}[language]:'100%';});
 $('#lightbox-close').addEventListener('click',closeImage);$('#image-lightbox').addEventListener('cancel',event=>{event.preventDefault();closeImage();});$('#image-lightbox').addEventListener('close',()=>{document.body.classList.remove('image-open');});
-$('#gallery-video').addEventListener('ended',()=>{if(currentView==='home')moveGallery(1);});
+$('#gallery-video').addEventListener('playing',queueGalleryAdvance);
+$('#gallery-video').addEventListener('pause',stopGalleryAdvance);
+$('#gallery-video').addEventListener('ended',()=>{stopGalleryAdvance();if(currentView==='home')moveGallery(1);});
 
 $('#detail-play').addEventListener('click',()=>openPlayer(projects[detailIndex].file));
 $('#comparison-stage').addEventListener('change',event=>loadComparison(Number(event.target.value)));
