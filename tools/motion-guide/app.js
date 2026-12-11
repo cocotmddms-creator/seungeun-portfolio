@@ -10,7 +10,7 @@
   let trigger=null;
   const update=()=>{
     const words=copy[language];document.documentElement.lang=language;
-    document.querySelectorAll('[data-text]').forEach(node=>{node.textContent=words[node.dataset.text];});
+    document.querySelectorAll('[data-text]').forEach(node=>{(node.querySelector('.detail-contents-label')||node).textContent=words[node.dataset.text];});
     document.querySelectorAll('[data-label]').forEach(node=>{node.setAttribute('aria-label',words[node.dataset.label]);});
     document.querySelectorAll('[data-detail-lang]').forEach(link=>{if(link.dataset.detailLang===language)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');link.href='?lang='+link.dataset.detailLang;});
     const home=new URL('../../',location.href);home.searchParams.set('lang',language);

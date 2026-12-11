@@ -16,7 +16,7 @@
       const previous=order[(order.indexOf(project)+order.length-1)%order.length];
       for(const [side,destination] of [['previous',previous],['next',next]]){
         const link=footer.querySelector(`.detail-${side}-work`);
-        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=49`:`../../?lang=${lang}&v=49#work/${destination}`;
+        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=50`:`../../?lang=${lang}&v=50#work/${destination}`;
         const labels=side==='previous'?{ko:'이전 작품',ja:'前の作品',en:'Previous project'}:{ko:'다음 작품',ja:'次の作品',en:'Next project'};
         link.querySelector('span').textContent=labels[lang];link.querySelector('strong').textContent=categories[lang][order.indexOf(destination)];
       }
@@ -56,6 +56,7 @@
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,[data-no-translate],[data-formatted-prose]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     let node;while(node=walker.nextNode()) updateText(node);
     document.querySelectorAll('[alt],[aria-label]').forEach(el=>{
+      if(el.hasAttribute('data-detail-control'))return;
       const memory=attributeMemory.get(el)||{};
       for(const attr of ['alt','aria-label']) {
         if(!el.hasAttribute(attr)) continue;
@@ -81,7 +82,7 @@
       a.href='?lang='+a.dataset.detailLang+location.hash;
       if(a.dataset.detailLang===lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
-    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=49#home`);
+    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=50#home`);
   }
   let scheduled=false;
   const observer=new MutationObserver(()=>{

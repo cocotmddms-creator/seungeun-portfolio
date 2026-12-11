@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Motion Guide — 화면의 움직임을 분석해 키프레임 후보를 제안하는 Nuke용 Python 툴.">
 <title>Motion Guide · Seungeun Kim</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../work/matte/style.css"><link rel="stylesheet" href="../../work/detail-common.css"><link rel="stylesheet" href="../../work/detail-ui.css?v=48"><link rel="stylesheet" href="../../home.css?v=48"><link rel="stylesheet" href="style.css?v=48"></head>
+<link rel="stylesheet" href="../../work/matte/style.css"><link rel="stylesheet" href="../../work/detail-common.css"><link rel="stylesheet" href="../../work/detail-ui.css?v=50"><link rel="stylesheet" href="../../home.css?v=48"><link rel="stylesheet" href="style.css?v=48"></head>
 <body class="detail-document" id="top"><header class="site-header production-header">
     <button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
     <a class="home-brand" href="../../?lang=ko" data-index-link>KIM SEUNGEUN</a>
@@ -15,7 +15,7 @@
 <section class="section detail-stage" id="analyze"><div class="section-head"><h2 data-text="analyzeTitle">움직임에서 키프레임 후보 찾기</h2><div class="copy"><p data-text="analyzeCopy">분석 구간과 기준 프레임을 설정하면, 위치와 크기의 변화를 분석해 키프레임 후보를 찾습니다. Roto 마스크를 연결하면 선택한 영역을 기준으로 분석할 수 있습니다.</p></div></div><figure><button type="button" class="inspect tool-panel" data-inspect><img src="../../assets/media/motion-guide/analyze.webp" width="600" height="450" alt="Motion Guide Analyze" loading="lazy"></button></figure></section>
 <section class="section detail-stage" id="candidates"><div class="section-head"><h2 data-text="candidatesTitle">장면에 맞게 후보 프레임 조정</h2><div class="copy"><p data-text="candidatesCopy">민감도와 최소 간격으로 후보의 밀도를 조절하고, 후보 프레임을 이동하며 장면을 확인합니다. 필요한 프레임을 추가하거나 제거하고, 가까운 후보의 위치를 옮겨 세부적으로 조정합니다.</p></div></div><figure><button type="button" class="inspect tool-panel" data-inspect><img src="../../assets/media/motion-guide/candidates.webp" width="600" height="450" alt="Motion Guide candidate frames" loading="lazy"></button></figure></section>
 <section class="section detail-stage finish" id="apply"><div class="section-head"><h2 data-text="applyTitle">선택한 파라미터에 키 추가</h2><div class="copy"><p data-text="applyCopy">대상 노드와 파라미터를 선택하면, 후보 프레임에 현재 커브의 값을 기준으로 키를 추가합니다. 여러 노드에 함께 적용할 수 있으며, 기존 키는 덮어쓰지 않습니다.</p></div></div><figure><button type="button" class="inspect tool-panel" data-inspect><img src="../../assets/media/motion-guide/apply.webp" width="600" height="380" alt="Motion Guide Apply Keys" loading="lazy"></button></figure></section>
-<footer class="closing"><a class="detail-return" data-work-link href="../../?lang=ko&category=nuke-tools#work">Nuke Tools</a><a href="#top" data-text="top">처음으로</a></footer>
+<footer class="closing"><a class="detail-return" data-work-link href="../../?lang=ko&category=nuke-tools#work">Nuke Tools</a></footer>
 </div></main>
 <dialog id="image-dialog" aria-label="작업 이미지 확대"><div class="dialog-head"><span id="image-title"></span><div class="dialog-actions"><button id="image-zoom">원본 크기</button><button id="image-close">닫기</button></div></div><div class="lightbox-stage"><img id="large-image" alt=""></div></dialog>
 <dialog id="video-dialog" aria-label="최종 영상 크게 보기"><div class="dialog-head"><div class="dialog-actions"><button id="native-fullscreen">전체화면</button><button id="video-close">닫기</button></div></div><div class="video-stage"><video id="large-video" controls playsinline preload="none" aria-label="매트페인팅 최종 영상"></video></div></dialog>
@@ -31,4 +31,4 @@
   </dialog>
 
 
-<script src="../../work/detail-ui.js?v=49"></script><script src="app.js?v=48"></script><script src="../../home.js?v=48"></script></body></html>
+<script src="../../work/detail-ui.js?v=50"></script><script src="app.js?v=50"></script><script src="../../home.js?v=48"></script></body></html>

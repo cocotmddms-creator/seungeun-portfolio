@@ -210,3 +210,44 @@ body[data-view=detail] .detail-stage .case-copy h3{margin:0 0 14px}
 [data-formatted-prose]>.sentence-line>.meaning-unit{display:inline-block;max-width:100%;vertical-align:top;white-space:normal;word-break:inherit;overflow-wrap:normal;hyphens:none}
 
 .detail-document .dialog-head>.dialog-actions:only-child{margin-left:auto}
+
+/* Put process navigation in the existing outer margin without resizing the work. */
+html body .detail-contents.detail-toc{position:fixed;z-index:30;margin:0;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;isolation:isolate;white-space:normal;overflow:visible;display:block;font-size:13px;line-height:1.6}
+body .detail-contents-list{position:relative;display:flex;flex-direction:column;gap:4px;max-height:calc(100dvh - 180px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html body .detail-contents.detail-toc a{display:block;flex:none;position:relative;padding:8px 12px;color:#888;line-height:1.6;font-weight:400;word-break:keep-all;white-space:normal;text-decoration:none;transition:color 150ms cubic-bezier(.4,0,.2,1)}
+html body .detail-contents.detail-toc a:hover,html body .detail-contents.detail-toc a:focus-visible,html body .detail-contents.detail-toc a[aria-current=location]{color:#fff}
+html body .detail-contents.detail-toc a[aria-current=location]:after{display:none}
+html body .detail-contents.detail-toc a[aria-current=location]:before{content:'';position:absolute;left:0;top:16px;width:4px;height:4px;border-radius:50%;background:currentColor}
+body .detail-contents-toggle{display:none}
+@media(min-width:1760px){
+ html body .detail-contents.detail-toc{left:max(24px,calc((100% - 1280px)/2 - 252px));top:calc(50dvh + 24px);width:min(220px,calc((100% - 1280px)/2 - 48px));font-size:14px;transform:translateY(-50%)}
+}
+@media(max-width:1759px){
+ html body .detail-contents.detail-toc{position:sticky;left:auto;right:auto;top:64px;width:100%;transform:none;background:#0b0b0b;border-bottom:1px solid #ffffff26}
+ body .detail-contents-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 60px 0 0;border:0;background:transparent;color:#ccc;font:inherit;font-size:13px;cursor:pointer}
+ body .detail-contents-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform 180ms ease}
+ body .contents-open .detail-contents-toggle svg{transform:rotate(180deg)}
+ body .detail-contents-list{display:none;position:relative;padding:4px 0 12px;background:#0b0b0b;max-height:45dvh;border:0;box-shadow:none}
+ body .contents-open .detail-contents-list{display:flex}
+ html body .detail-contents.detail-toc a{padding:10px 12px}
+ html body .detail-contents.detail-toc a[aria-current=location]:before{top:18px}
+ body.detail-document .wrap,body[data-view=detail] .detail-page{overflow-anchor:none}
+}
+html body.detail-document .closing,html body[data-view=detail] .detail-bottom{margin-top:28px;padding:20px 0 24px;border-top:1px solid #ffffff30;min-height:0}
+html body.detail-document .closing .detail-previous-work,html body.detail-document .closing .detail-next-work,html body[data-view=detail] .detail-bottom>a{min-height:52px}
+html body.detail-document .closing strong,html body[data-view=detail] .detail-bottom :is(#previous-project-name,#next-project-name){font-size:clamp(20px,2.2vw,30px);line-height:1.35}
+body .detail-to-top{position:fixed;z-index:35;right:18px;bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff45;border-radius:50%;background:#0b0b0be8;color:#eee;cursor:pointer;backdrop-filter:blur(8px)}
+body .detail-to-top[hidden]{display:none}
+body .detail-to-top:hover{border-color:#aaa;background:#222}
+body .detail-to-top:focus-visible{outline:2px solid #fff;outline-offset:4px}
+body .detail-to-top svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+body:has(dialog[open]) .detail-to-top{visibility:hidden}
+@media(max-width:1759px){body .detail-to-top{right:4vw;top:68px;bottom:auto;width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){body .detail-contents-toggle svg{transition:none}}
+
+html body .detail-contents.detail-toc a[aria-current=location]:before{display:none}
+body .detail-contents-label{display:inline-block;max-width:calc(100% - 18px);vertical-align:middle;transition:transform 300ms cubic-bezier(.22,1,.36,1)}
+body .detail-contents a:hover .detail-contents-label,body .detail-contents a:focus-visible .detail-contents-label{transform:translateX(4px)}
+body .detail-contents-marker{position:absolute;top:0;left:0;width:7px;height:7px;border-radius:2px;background:#eee;pointer-events:none;will-change:transform}
+body .detail-contents-marker[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){body .detail-contents-label{transition:none}body .detail-contents a:hover .detail-contents-label,body .detail-contents a:focus-visible .detail-contents-label{transform:none}}
