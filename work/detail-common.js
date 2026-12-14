@@ -16,7 +16,7 @@
       const previous=order[(order.indexOf(project)+order.length-1)%order.length];
       for(const [side,destination] of [['previous',previous],['next',next]]){
         const link=footer.querySelector(`.detail-${side}-work`);
-        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=50`:`../../?lang=${lang}&v=50#work/${destination}`;
+        link.href=['matte','text','clocks'].includes(destination)?`../${destination}/?lang=${lang}&v=51`:`../../?lang=${lang}&v=51#work/${destination}`;
         const labels=side==='previous'?{ko:'이전 작품',ja:'前の作品',en:'Previous project'}:{ko:'다음 작품',ja:'次の作品',en:'Next project'};
         link.querySelector('span').textContent=labels[lang];link.querySelector('strong').textContent=categories[lang][order.indexOf(destination)];
       }
@@ -26,9 +26,11 @@
   window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data?.type==='portfolio-viewer-ready')updateNavigation();});
   const nodeMemory = new WeakMap(), attributeMemory = new WeakMap();
   const containsKorean = s => /[가-힣]/.test(s);
-  function translate(source) {
+  function translate(source,element) {
+    const content=element?.dataset.contentKey&&window.detailParagraphs?.[element.dataset.contentKey];
+    if(content)return content[lang];
     if (lang === 'ko') return source;
-    const key = source.trim(), pair = dictionary[key];
+    const key = source.trim(), pair = dictionary[key]||dictionary[key.replace(/\s+/g,' ')];
     if (pair) return source.replace(key, pair[lang === 'ja' ? 0 : 1]);
     const frame = key.match(/^(원본 영상|최종 영상|원본|문구 교체와 밝기 조정을 마친 최종 합성) · (\d+)프레임\.?$/);
     if (frame) {
@@ -82,7 +84,7 @@
       a.href='?lang='+a.dataset.detailLang+location.hash;
       if(a.dataset.detailLang===lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
-    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=50#home`);
+    document.querySelectorAll('[data-index-link]').forEach(a=>a.href=`../../?lang=${lang}&project=${project}&v=51#home`);
   }
   let scheduled=false;
   const observer=new MutationObserver(()=>{

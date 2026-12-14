@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>매트 페인팅 · Seungeun Kim</title>
 
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../detail-common.css"><link rel="stylesheet" href="../detail-ui.css?v=50"><link rel="stylesheet" href="../../home.css?v=48"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../detail-common.css"><link rel="stylesheet" href="../detail-ui.css?v=51"><link rel="stylesheet" href="../../home.css?v=48"></head>
 <body class="detail-document" id="top">
 <header class="site-header production-header">
     <button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
@@ -14,7 +14,7 @@
 <main>
 
 <div class="wrap">
-<section class="intro"><div class="intro-copy"><h1 data-no-translate>매트 페인팅</h1><p class="summary">사진 소스로 사막 행성을 구성하고, 3D 프로젝션과 모래 합성으로 깊이와 공간감을 표현했습니다.</p></div><dl class="project-facts"><div><dt>제작 기간</dt><dd>3주</dd></div><div><dt>작업</dt><dd>개인 작업</dd></div><div><dt>도구</dt><dd>Photoshop · Nuke · HxField</dd></div></dl></section><section class="hero" aria-label="매트페인팅 완성 영상">
+<section class="intro"><div class="intro-copy"><h1 data-no-translate>매트 페인팅</h1><p class="summary" data-content-key="matte-paragraph-1">사진 소스로 사막 행성을 구성하고, 3D 프로젝션과 모래 합성으로 깊이와 공간감을 표현했습니다.</p></div><dl class="project-facts"><div><dt>제작 기간</dt><dd>3주</dd></div><div><dt>작업</dt><dd>개인 작업</dd></div><div><dt>도구</dt><dd>Photoshop · Nuke · HxField</dd></div></dl></section><section class="hero" aria-label="매트페인팅 완성 영상">
 <video id="hero-video" data-asset="final.mp4" data-poster="stage-16.webp" muted autoplay loop playsinline preload="metadata" aria-label="매트페인팅 완성 영상"></video>
 
 <button type="button" class="hero-open" id="open-player" aria-label="최종 영상 크게 보기" aria-haspopup="dialog"></button>
@@ -23,25 +23,25 @@
 <nav class="toc" aria-label="제작 과정"><a href="#environment">환경 레이어</a><a href="#projection">3D 프로젝션</a><a href="#character">인물 합성</a><a href="#dust">모래와 깊이</a><a href="#dust-depth">깊이 마스크</a><a href="#dust-source">모래 소스</a><a href="#focus">초점</a><a href="#color">색보정</a></nav>
 
 <section class="section detail-stage" id="environment">
-<div class="section-head"><h2>환경을 레이어로 분리</h2><div class="copy"><p>하늘과 사막, 우주선과 잔해 이미지를 조합하고, 공간의 깊이에 따라 여섯 환경 레이어로 분리했습니다.</p></div></div>
+<div class="section-head"><h2>환경을 레이어로 분리</h2><div class="copy"><p data-content-key="matte-paragraph-2">하늘과 사막, 우주선과 잔해 이미지를 조합하고, 공간의 깊이에 따라 여섯 환경 레이어로 분리했습니다.</p></div></div>
 <figure><button class="inspect layer-stage" data-inspect><img id="layer-image" data-asset="environment.webp" width="4096" height="2160" alt="프로젝션에 사용한 여섯 환경 레이어의 조합"></button>
 <div class="tabs layer-tabs" role="group" aria-label="PSD 환경 레이어 선택"><button type="button" data-layer="environment.webp" data-title="프로젝션에 사용한 여섯 환경 레이어의 조합" aria-pressed="true">전체 환경</button><button type="button" data-layer="background_sky.webp" data-title="배경·하늘 레이어" aria-pressed="false">배경·하늘</button><button type="button" data-layer="spaceship.webp" data-title="추락한 우주선 레이어" aria-pressed="false">우주선</button><button type="button" data-layer="ground_2.webp" data-title="중경 지면 레이어" aria-pressed="false">중경 지면</button><button type="button" data-layer="ground_1.webp" data-title="전경 지면 레이어" aria-pressed="false">전경 지면</button><button type="button" data-layer="middle_crushed_ship.webp" data-title="중경 잔해 레이어" aria-pressed="false">중경 잔해</button><button type="button" data-layer="fore_crushed_ship.webp" data-title="전경 잔해 레이어" aria-pressed="false">전경 잔해</button></div><figcaption>Photoshop PSD의 환경 레이어</figcaption></figure>
 </section>
 
 <section class="section detail-stage" id="projection">
-<div class="section-head"><h2>3D 공간에 프로젝션</h2><div class="copy"><p>배경과 하늘은 구면에, 지면과 잔해는 거리를 달리한 평면에 투사해 카메라 이동에 따른 시차를 만들었습니다.</p></div></div>
+<div class="section-head"><h2>3D 공간에 프로젝션</h2><div class="copy"><p data-content-key="matte-paragraph-3">배경과 하늘은 구면에, 지면과 잔해는 거리를 달리한 평면에 투사해 카메라 이동에 따른 시차를 만들었습니다.</p></div></div>
 
 <figure><button class="inspect" data-inspect><img data-asset="matte-projection.webp" width="1501" height="728" alt="Nuke 3D 뷰의 카메라, 지면과 배경 프로젝션 배치"></button><figcaption>Nuke 3D 뷰 — 카메라와 프로젝션 지오메트리 배치.</figcaption></figure>
 
 </section>
 
 <section class="section detail-stage" id="character">
-<div class="section-head"><h2>인물 영상의 키잉과 배치</h2><div class="copy"><p>인물 소스의 배경을 키잉하고 경계를 다듬은 뒤, 사막과 우주선의 규모가 느껴지도록 크기와 위치를 조절했습니다.</p></div></div>
+<div class="section-head"><h2>인물 영상의 키잉과 배치</h2><div class="copy"><p data-content-key="matte-paragraph-4">인물 소스의 배경을 키잉하고 경계를 다듬은 뒤, 사막과 우주선의 규모가 느껴지도록 크기와 위치를 조절했습니다.</p></div></div>
 <div class="pair"><figure><video data-asset="stand.mp4" data-poster="stand.webp" controls muted playsinline preload="none" aria-label="키잉 전 인물 소스 영상"></video><figcaption>키잉 전 인물 소스 · stand_plate.mp4</figcaption></figure><figure><button class="inspect" data-inspect><img data-asset="stage-08.webp" width="1920" height="1080" alt="키잉한 인물을 사막 환경에 배치한 합성 단계"></button><figcaption>키잉한 인물을 3D 공간에 배치한 단계. 모래 합성 전.</figcaption></figure></div>
 </section>
 
 <section class="section detail-stage" id="dust">
-<div class="section-head"><h2>모래를 깊이에 맞춰 합성</h2><div class="copy"><p>Z-depth로 만든 마스크로 모래가 보이는 범위를 조절하고, 여러 모래 소스의 움직임과 색을 장면에 맞췄습니다.</p></div></div>
+<div class="section-head"><h2>모래를 깊이에 맞춰 합성</h2><div class="copy"><p data-content-key="matte-paragraph-5">Z-depth로 만든 마스크로 모래가 보이는 범위를 조절하고, 여러 모래 소스의 움직임과 색을 장면에 맞췄습니다.</p></div></div>
 <figure><div class="comparison" data-comparison><img data-asset="stage-08.webp" width="1920" height="1080" alt="모래 합성 전"><img class="after" data-asset="stage-13.webp" width="1920" height="1080" alt="모래 레이어 합성 후"><span class="divider" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="모래 합성 전후 경계 위치"></div><div class="compare-labels"><span>모래 합성 전</span><span>모래 레이어 합성 후</span></div></figure>
 </section><section id="dust-depth" class="section detail-stage"><div class="section-head"><h2>깊이 정보로 모래가 보이는 범위 조절</h2><div class="copy"></div></div>
 <div class="pair"><figure><button class="inspect" data-inspect><img data-asset="matte-depth.webp" width="1434" height="746" alt="장면에서 추출한 Z-depth"></button><figcaption>Z-depth — 장면의 깊이 정보.</figcaption></figure><figure><button class="inspect" data-inspect><img data-asset="matte-alpha.webp" width="1442" height="757" alt="Z-depth를 가공한 모래 합성용 알파 마스크"></button><figcaption>알파 마스크 — 깊이 정보의 명암과 경계를 조정한 결과.</figcaption></figure></div>
@@ -49,13 +49,13 @@
 </section>
 
 <section class="section detail-stage" id="focus">
-<div class="section-head"><h2>깊이에 따른 초점 조절</h2><div class="copy"><p>장면의 깊이와 카메라 이동에 맞춰 인물·배경·전경의 초점을 조절했습니다.</p></div></div>
+<div class="section-head"><h2>깊이에 따른 초점 조절</h2><div class="copy"><p data-content-key="matte-paragraph-6">장면의 깊이와 카메라 이동에 맞춰 인물·배경·전경의 초점을 조절했습니다.</p></div></div>
 <div class="tabs" role="group" aria-label="초점 비교 영역"><button data-focus="full" aria-pressed="true">전체 화면</button><button data-focus="character" aria-pressed="false">인물·배경 확대</button><button data-focus="foreground" aria-pressed="false">전경 확대</button></div>
 <div class="pair focus-pair" id="focus-pair"><figure><button type="button" class="inspect" data-inspect><img id="focus-before" data-asset="stage-13.webp" width="1920" height="1080" alt="ZDefocus 적용 전"></button><figcaption>ZDefocus 적용 전 · 모래 합성 완료.</figcaption></figure><figure><button type="button" class="inspect" data-inspect><img id="focus-after" data-asset="stage-14.webp" width="1920" height="1080" alt="ZDefocus 적용 후"></button><figcaption>ZDefocus 적용 후 · 최종 색보정 전.</figcaption></figure></div>
 </section>
 
 <section class="section finish detail-stage" id="color">
-<div class="section-head"><h2>최종 색보정과 카메라 흔들림</h2><div class="copy"><p>초점을 조절한 결과에 컬러 매칭 작업을 진행하였습니다.</p><p>마지막으로 카메라 흔들림을 더해 장면을 마무리했습니다.</p></div></div>
+<div class="section-head"><h2>최종 색보정과 카메라 흔들림</h2><div class="copy"><p data-content-key="matte-paragraph-7">초점을 조절한 결과에 컬러 매칭 작업을 진행하였습니다.</p><p data-content-key="matte-paragraph-8">마지막으로 카메라 흔들림을 더해 장면을 마무리했습니다.</p></div></div>
 <figure><div class="comparison" data-comparison><img data-asset="stage-14.webp" width="1920" height="1080" alt="최종 색보정 전, 초점 조절 완료"><img class="after" data-asset="stage-15.webp" width="1920" height="1080" alt="컬러 매칭 후"><span class="divider" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="색보정 전후 경계 위치"></div><div class="compare-labels"><span>색보정 전 · 초점 조절 완료</span><span>컬러 매칭 후</span></div></figure>
 <div style="margin-top:28px"><button id="play-final" style="padding:9px 0;border-bottom:1px solid #aaa;font-size:16px">카메라 흔들림이 포함된 최종 영상 보기</button></div>
 </section>
@@ -75,4 +75,4 @@
     <iframe id="showreel-frame" title="Showreel 2026 · Kim Seungeun" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </dialog>
 
-<script src="../detail-ui.js?v=50"></script><script src="app.js?v=48"></script><script src="translations.js?v=42"></script><script src="../detail-common.js?v=50"></script><script src="../../home.js?v=48"></script></body></html>
+<script src="../detail-ui.js?v=51"></script><script src="app.js?v=48"></script><script src="translations.js?v=51"></script><script src="../detail-common.js?v=51"></script><script src="../../home.js?v=48"></script></body></html>
