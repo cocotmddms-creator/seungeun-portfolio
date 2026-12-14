@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.300 line:92% position:50% size:92% align:center
+Analyze motion across the full frame
+
+00:00:02.300 --> 00:00:05.000 line:92% position:50% size:92% align:center
+Review candidate frames from motion changes
+
+00:00:05.000 --> 00:00:08.800 line:92% position:50% size:92% align:center
+Choose the target node and parameters
+
+00:00:08.800 --> 00:00:10.800 line:92% position:50% size:92% align:center
+Create keys at candidate frames
+
+00:00:10.800 --> 00:00:13.500 line:92% position:50% size:92% align:center
+Review the generated keys
+
