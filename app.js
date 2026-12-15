@@ -166,7 +166,7 @@ function buildDetail(){
  comparisonIndex=0;
  $('.comparison-section').hidden=detailIndex===0;$('#matte-breakdown-section').hidden=detailIndex!==0;$('#second-shot-section').hidden=detailIndex!==2;
  if(detailIndex===2)secondComparison.load('clocks-second-original','clocks-second-final');
- $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-tools').textContent=projects[detailIndex].tools;
+ if($('#detail-heading').textContent!==t().categories[detailIndex])$('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-tools').textContent=projects[detailIndex].tools;
  $('#detail-position').textContent=`${detailIndex+1} / ${projects.length}`;
  $('#detail-preview').poster=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-preview').src=playbackAsset(projects[detailIndex].file);$('#detail-preview').dataset.startTime=String(finalPlaybackStart(projects[detailIndex].file));$('#detail-preview').loop=finalPlaybackStart(projects[detailIndex].file)===0;
  $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
@@ -178,14 +178,14 @@ function updateCopy(){
  document.querySelectorAll('[data-home-project]').forEach(link=>{link.textContent=t().categories[Number(link.dataset.homeProject)];});
  document.documentElement.lang=language;
  document.title=`SEUNGEUN KIM — ${currentView==='detail'?t().categories[detailIndex]:'Compositing Portfolio'}`;
- document.querySelectorAll('[data-copy]').forEach(el=>{if(t()[el.dataset.copy]!==undefined)el.textContent=t()[el.dataset.copy];});
+ document.querySelectorAll('[data-copy]').forEach(el=>{if(t()[el.dataset.copy]!==undefined&&el.textContent!==String(t()[el.dataset.copy]))el.textContent=t()[el.dataset.copy];});
  document.querySelectorAll('[data-lang]').forEach(el=>{if(el.dataset.lang===language)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});
  $('.main-nav').setAttribute('aria-label',t().navigation);$('.language-nav').setAttribute('aria-label',t().languageLabel);$('#gallery').setAttribute('aria-label',t().galleryLabel);
  $('.edge-left').setAttribute('aria-label',t().previous);$('.edge-right').setAttribute('aria-label',t().next);$('#comparison-stage').setAttribute('aria-label',t().compareStage);$('#comparison-before').setAttribute('aria-label',t().original);$('#comparison-after').setAttribute('aria-label',t().final);$('#comparison-seek').setAttribute('aria-label',t().seekLabel);$('#comparison-wipe').setAttribute('aria-label',t().wipeLabel);$('#comparison-toggle').setAttribute('aria-label',t().comparePlay);$('#fullscreen-player').setAttribute('aria-label',t().fullscreen);
  updateGallery();
  if(currentView==='detail'){
   window.DetailProjectNavigation.mount($('#detail-play'),projects[detailIndex].id,language);
-  $('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
+  if($('#detail-heading').textContent!==t().categories[detailIndex])$('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
   const pairs=projects[detailIndex].comparisons;
   if(pairs.length){
    $('#stage-label').hidden=pairs.length<=1;
@@ -202,7 +202,7 @@ function updateCopy(){
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;
  $('#second-shot-play').setAttribute('aria-label',`${t().secondShot} · ${t().play}`);
- if(currentView==='detail')window.DetailText.refresh($('#detail-page'));
+ if(currentView==='detail'){window.DetailText.refresh($('#detail-page'));window.DetailStages.refresh();}
  secondComparison?.updateText();updateWipe();updateComparisonControls();
 }
 function loadVideo(v,file){return window.loadSeekableVideo(v,asset(file));}

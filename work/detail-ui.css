@@ -248,6 +248,11 @@ body:has(dialog[open]) .detail-to-top{visibility:hidden}
 html body .detail-contents.detail-toc a[aria-current=location]:before{display:none}
 body .detail-contents-label{display:inline-block;max-width:calc(100% - 18px);vertical-align:middle;transition:transform 300ms cubic-bezier(.22,1,.36,1)}
 body .detail-contents a:hover .detail-contents-label,body .detail-contents a:focus-visible .detail-contents-label{transform:translateX(4px)}
-body .detail-contents-marker{position:absolute;top:0;left:0;width:7px;height:7px;border-radius:2px;background:#eee;pointer-events:none;will-change:transform}
+body .detail-contents-marker{position:absolute;top:0;left:0;width:7px;height:7px;border-radius:50%;background:#eee;pointer-events:none;will-change:transform}
 body .detail-contents-marker[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){body .detail-contents-label{transition:none}body .detail-contents a:hover .detail-contents-label,body .detail-contents a:focus-visible .detail-contents-label{transform:none}}
+
+/* Mask each heading word so staggered letters retain natural word wrapping. */
+.motion-word{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;line-height:inherit}
+.motion-character{display:inline-block;vertical-align:top;line-height:inherit;transform-origin:50% 100%}
+@media(prefers-reduced-motion:reduce){.motion-character{transform:none!important;opacity:1!important}}
