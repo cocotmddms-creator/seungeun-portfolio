@@ -40,7 +40,7 @@
       let link=host.querySelector(`.project-arrow-${side}`);
       if(!link){link=document.createElement('a');link.className=`project-arrow project-arrow-${side}`;link.dataset.noTranslate='';link.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${delta<0?'m20 6-10 10 10 10':'m12 6 10 10-10 10'}"/></svg>`;host.append(link);}
       const base=standalone?'../../':'./';
-      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=54`:`${base}?lang=${language}&v=54#work/${destination}`;
+      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=55`:`${base}?lang=${language}&v=55#work/${destination}`;
       const words={ko:['이전 작품','다음 작품'],ja:['前の作品','次の作品'],en:['Previous project','Next project']}[language]||['Previous project','Next project'];
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }
@@ -205,7 +205,9 @@
     }
     for(const text of textNodes){
       const fragment=document.createDocumentFragment();
-      for(const word of text.textContent.split(/(\s+)/)){
+      const locale=document.documentElement.lang||'ko';
+      const words=locale==='ja'&&typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'word'}).segment(text.textContent)].map(item=>item.segment):text.textContent.split(/(\s+)/);
+      for(const word of words){
         if(!word.trim()){fragment.append(document.createTextNode(word));continue;}
         const mask=document.createElement('span');mask.className='motion-word';
         const letters=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(document.documentElement.lang||'ko',{granularity:'grapheme'}).segment(word)].map(item=>item.segment):Array.from(word);

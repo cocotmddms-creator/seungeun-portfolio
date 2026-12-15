@@ -57,7 +57,7 @@ function readRoute(){
  return {view:path==='contact'?'about':path==='about'?'about':'home',index:selected};
 }
 function navigate(view,index=selected,{push=true,restore=false}={}){
- if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=54`);return;}
+ if(view==='detail'&&['matte','text','clocks'].includes(projects[index].id)){location.assign(`work/${projects[index].id}/?lang=${language}&v=55`);return;}
  if(currentView==='detail')detailScroll.set(detailIndex,window.scrollY);
  if(currentView===view&&(view!=='detail'||detailIndex===index))return;
  stopComparison();comparisonToken++;secondComparison?.reset();
@@ -197,7 +197,7 @@ function updateCopy(){
   $('#next-project-name').textContent=t().categories[next];$('#previous-project-name').textContent=t().categories[previous];
   for(const [id,index] of [['previous-project',previous],['next-project',next]]){
     const project=projects[index].id;
-    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=54`:`?lang=${language}&v=54#work/${project}`;
+    $('#'+id).href=['matte','text','clocks'].includes(project)?`work/${project}/?lang=${language}&v=55`:`?lang=${language}&v=55#work/${project}`;
   }
  }
  if(currentView==='detail'&&detailIndex===2)$('#comparison-heading').textContent=`${t().firstShot} · ${t().comparison}`;

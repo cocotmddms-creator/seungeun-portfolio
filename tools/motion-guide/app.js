@@ -29,7 +29,7 @@
     document.querySelectorAll('[data-text]').forEach(node=>{(node.querySelector('.detail-contents-label')||node).textContent=words[node.dataset.text];});
     document.querySelectorAll('[data-label]').forEach(node=>{node.setAttribute('aria-label',words[node.dataset.label]);});
     document.querySelectorAll('[data-detail-lang]').forEach(link=>{if(link.dataset.detailLang===language)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');link.href='?lang='+link.dataset.detailLang;});
-    const home=new URL('../../',location.href);home.searchParams.set('lang',language);home.searchParams.set('v','54');
+    const home=new URL('../../',location.href);home.searchParams.set('lang',language);home.searchParams.set('v','55');
     document.querySelector('[data-index-link]').href=home.href;
 
     document.querySelector('#image-close').textContent=words.close;document.querySelector('#video-close').textContent=words.close;
