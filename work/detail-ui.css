@@ -10,7 +10,7 @@ body[data-view=detail] .detail-hero #detail-play{width:100%;height:100%;max-heig
 .detail-document,.detail-document button,.detail-document input{font-family:Helvetica,'Helvetica Neue',Arial,sans-serif}
 .detail-document{padding-top:76px;overflow-x:clip}
 .detail-document .wrap,body[data-view=detail] .page-width{width:min(1280px,92vw);max-width:1280px}
-.detail-document .production-header,body[data-view=detail] .site-header{position:fixed;inset:0 0 auto;z-index:40;height:76px;padding:0 4vw;background:#0b0b0b;border-bottom:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.detail-document .production-header,body[data-view=detail] .site-header{position:fixed;inset:0 0 auto;z-index:40;height:76px;padding:0 4vw;background:#000;border-bottom:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .detail-document .name,body[data-view=detail] .wordmark{font-size:16px;font-weight:400;letter-spacing:-.2px;line-height:1.4}
 .detail-document .detail-navigation{margin-left:auto;gap:32px}
 body[data-view=detail] .main-nav{display:none}
@@ -35,7 +35,7 @@ body[data-view=detail] .project-facts dd{margin:4px 0 0;color:#f2f2ef;font-size:
 .detail-document .section h3,body[data-view=detail] .case-copy h3{font-weight:400}
 .detail-document figcaption,body[data-view=detail] .case-figure figcaption{font-size:14px;line-height:1.6;color:#a9a9a4}
 .detail-document .compare-note{font-size:14px;line-height:1.7;color:#a9a9a4;margin:16px 0 14px;max-width:900px}
-.detail-toc,.detail-document .toc{position:sticky;top:var(--toc-top,76px);z-index:30;display:flex;align-items:center;gap:30px;padding:0;margin:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;background:#0b0b0bf7;backdrop-filter:blur(14px);overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#ffffff35 transparent;font-size:14px;line-height:1.5;isolation:isolate}
+.detail-toc,.detail-document .toc{position:sticky;top:var(--toc-top,76px);z-index:30;display:flex;align-items:center;gap:30px;padding:0;margin:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;background:#000;backdrop-filter:blur(14px);overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#ffffff35 transparent;font-size:14px;line-height:1.5;isolation:isolate}
 .detail-toc,.detail-document .toc{overflow-y:hidden}
 .detail-toc a,.detail-document .toc a{position:relative;flex:none;display:block;padding:20px 0;color:#999995;transition:color .15s;opacity:1}
 .detail-toc a:hover,.detail-document .toc a:hover,.detail-toc a[aria-current=location],.detail-document .toc a[aria-current=location]{color:#fff}
@@ -223,11 +223,11 @@ body .detail-contents-toggle{display:none}
  html body .detail-contents.detail-toc{left:max(24px,calc((100% - 1280px)/2 - 252px));top:calc(50dvh + 24px);width:min(220px,calc((100% - 1280px)/2 - 48px));font-size:14px;transform:translateY(-50%)}
 }
 @media(max-width:1759px){
- html body .detail-contents.detail-toc{position:sticky;left:auto;right:auto;top:64px;width:100%;transform:none;background:#0b0b0b;border-bottom:1px solid #ffffff26}
+ html body .detail-contents.detail-toc{position:sticky;left:auto;right:auto;top:64px;width:100%;transform:none;background:#000;border-bottom:1px solid #ffffff26}
  body .detail-contents-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 60px 0 0;border:0;background:transparent;color:#ccc;font:inherit;font-size:13px;cursor:pointer}
  body .detail-contents-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform 180ms ease}
  body .contents-open .detail-contents-toggle svg{transform:rotate(180deg)}
- body .detail-contents-list{display:none;position:relative;padding:4px 0 12px;background:#0b0b0b;max-height:45dvh;border:0;box-shadow:none}
+ body .detail-contents-list{display:none;position:relative;padding:4px 0 12px;background:#000;max-height:45dvh;border:0;box-shadow:none}
  body .contents-open .detail-contents-list{display:flex}
  html body .detail-contents.detail-toc a{padding:10px 12px}
  html body .detail-contents.detail-toc a[aria-current=location]:before{top:18px}
@@ -236,7 +236,7 @@ body .detail-contents-toggle{display:none}
 html body.detail-document .closing,html body[data-view=detail] .detail-bottom{margin-top:28px;padding:20px 0 24px;border-top:1px solid #ffffff30;min-height:0}
 html body.detail-document .closing .detail-previous-work,html body.detail-document .closing .detail-next-work,html body[data-view=detail] .detail-bottom>a{min-height:52px}
 html body.detail-document .closing strong,html body[data-view=detail] .detail-bottom :is(#previous-project-name,#next-project-name){font-size:clamp(20px,2.2vw,30px);line-height:1.35}
-body .detail-to-top{position:fixed;z-index:35;right:18px;bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff45;border-radius:50%;background:#0b0b0be8;color:#eee;cursor:pointer;backdrop-filter:blur(8px)}
+body .detail-to-top{position:fixed;z-index:35;right:18px;bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff45;border-radius:50%;background:#000;color:#eee;cursor:pointer;backdrop-filter:blur(8px)}
 body .detail-to-top[hidden]{display:none}
 body .detail-to-top:hover{border-color:#aaa;background:#222}
 body .detail-to-top:focus-visible{outline:2px solid #fff;outline-offset:4px}
@@ -256,3 +256,10 @@ body .detail-contents-marker[hidden]{display:none}
 .motion-word{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;line-height:inherit}
 .motion-character{display:inline-block;vertical-align:top;line-height:inherit;transform-origin:50% 100%}
 @media(prefers-reduced-motion:reduce){.motion-character{transform:none!important;opacity:1!important}}
+
+/* One canvas color keeps media letterboxing flush with the page. */
+:root{--bg:#000}
+html,body{background-color:#000}
+body.detail-document :is(.media,.layer-stage,.comparison,.source-image:not(.alpha-background),.clock-model-frame,.clock-model-embed,.tool-panel,.tool-demo,.layer-preview,.edge-pair .inspect),body[data-view=detail] :is(.detail-hero,.comparison-frame,.case-image,.source-grid,.roto-process-frame){background-color:#000}
+body.detail-document dialog,body[data-view=detail] dialog,body.detail-document :is(.video-stage,.lightbox-stage:not(.alpha-background)){background-color:#000}
+body.detail-document .technical .inspect img,body.detail-document .thirds img{background-color:#000}
