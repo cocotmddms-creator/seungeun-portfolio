@@ -263,3 +263,6 @@ html,body{background-color:#000}
 body.detail-document :is(.media,.layer-stage,.comparison,.source-image:not(.alpha-background),.clock-model-frame,.clock-model-embed,.tool-panel,.tool-demo,.layer-preview,.edge-pair .inspect),body[data-view=detail] :is(.detail-hero,.comparison-frame,.case-image,.source-grid,.roto-process-frame){background-color:#000}
 body.detail-document dialog,body[data-view=detail] dialog,body.detail-document :is(.video-stage,.lightbox-stage:not(.alpha-background)){background-color:#000}
 body.detail-document .technical .inspect img,body.detail-document .thirds img{background-color:#000}
+
+/* Preserve section dimensions while hiding legacy full-width separator lines. */
+body[data-view=detail] :is(.comparison-section,.breakdown-section,.second-shot-section,.case-step),body.detail-document :is(.detail-stage,.chapter){border-top-color:transparent;border-bottom-color:transparent}
