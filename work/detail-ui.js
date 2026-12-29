@@ -263,7 +263,7 @@
       entranceTargets.add(node);entranceObserver.observe(node);
     });
   }
-  const compactContents=()=>matchMedia('(max-width:1759px)').matches;
+  const compactContents=()=>matchMedia('(max-width:999px)').matches;
   const navInset=nav=>nav?.classList.contains('detail-contents')?(compactContents()?nav.offsetHeight:0):nav?.offsetHeight||0;
   const footerFor=nav=>nav?.closest('main')?.querySelector('.closing,.detail-bottom');
   const footerSpace=footer=>{

@@ -272,3 +272,13 @@ body[data-view=detail] :is(.comparison-section,.breakdown-section,.second-shot-s
 html body .detail-contents.detail-toc,
 html body.detail-document :is(.closing,.technical,.tool-workflow>li),
 html body[data-view=detail] .detail-bottom{border-top-color:transparent;border-bottom-color:transparent}
+
+/* Side contents list without the fold-out button on desktop widths. */
+@media(min-width:1000px) and (max-width:1759px){
+ html body .detail-contents.detail-toc{position:fixed;left:24px;top:calc(50dvh + 24px);transform:translateY(-50%);width:124px;background:transparent;border:0}
+ html body .detail-contents .detail-contents-toggle{display:none}
+ html body .detail-contents .detail-contents-list{display:flex;flex-direction:column;max-height:none;padding:0;background:transparent}
+ html body .detail-contents.detail-toc a{padding:8px 12px}
+ html body.detail-document main,html body[data-view=detail] #detail-page{padding-left:150px;box-sizing:border-box}
+ html body.detail-document main .wrap{max-width:min(1280px,calc(100% - 24px))}
+}
