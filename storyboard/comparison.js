@@ -11,10 +11,28 @@
   const words=()=>messages[document.documentElement.lang]||messages.en;
   const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
   const icon=(name)=>name==='play'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>':name==='pause'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>':`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="stroke" d="${name==='previous'?'m14 6-6 6 6 6':'m10 6 6 6-6 6'}"/></svg>`;
-  let userPaused=false;
+  let userPaused=false,nativeSeekLoad=null,requestedNativeTime=0,nativeSeekPending=false;
+  const originalNativeSource=nativeFilm?.src;
+  function seekNative(time){
+    requestedNativeTime=time;
+    const ranges=nativeFilm.seekable;
+    if(Array.from({length:ranges.length},(_,i)=>[ranges.start(i),ranges.end(i)]).some(([start,end])=>time>=start&&time<=end)){
+      nativeFilm.currentTime=time;return;
+    }
+    // A complete-file fallback is only needed on hosts without byte ranges.
+    // It must never gate rendering of the storyboard or the film controls.
+    if(!nativeSeekLoad){
+      nativeSeekPending=true;
+      nativeSeekLoad=window.loadSeekableVideo(nativeFilm,originalNativeSource).then(()=>{
+        nativeFilm.currentTime=requestedNativeTime;nativePlayback.refresh();
+      }).catch(error=>{
+        nativeFilm.currentTime=requestedNativeTime;console.warn('Video seeking fallback unavailable:',error.message);
+      }).finally(()=>{nativeSeekPending=false;});
+    }
+  }
   const nativeAdapter=nativeFilm?{
     time:()=>nativeFilm.currentTime||0,duration:()=>nativeFilm.duration||0,playing:()=>!nativeFilm.paused,
-    play:()=>nativeFilm.play().catch(()=>{}),pause:()=>nativeFilm.pause(),seek:t=>{nativeFilm.currentTime=t;}
+    play:()=>nativeFilm.play().catch(()=>{}),pause:()=>nativeFilm.pause(),seek:seekNative
   }:null;
   // This player owns its pause state. The common visibility controller still
   // pauses it outside the viewport or while the shared site menu is open.
@@ -33,17 +51,10 @@
       }}});
     });
   }
-  const source=new URL('projects.json?v=61',document.currentScript.src);
   Promise.resolve().then(async()=>{
-    const response=await fetch(source);if(!response.ok)throw new Error('Storyboard project data unavailable');
-    const config=(await response.json())[document.body.dataset.storyboard];if(!config)throw new Error('Unknown storyboard project');
+    const config=window.StoryboardProjects?.[document.body.dataset.storyboard];if(!config)throw new Error('Unknown storyboard project');
     const sheets=await Promise.all(config.sheets.map(src=>preload(src)));
     if(sheets.some(image=>image.naturalWidth!==config.sourceSize[0]||image.naturalHeight!==config.sourceSize[1]))throw new Error('Storyboard source image size does not match the supplied sheets');
-    if(nativeFilm){
-      const position=nativeFilm.currentTime;
-      await window.loadSeekableVideo(nativeFilm,nativeFilm.currentSrc||nativeFilm.src);
-      nativeFilm.currentTime=position;nativePlayback.refresh();
-    }
     mount(config,sheets);
   }).catch(error=>{screen.dataset.comparisonStatus='source-assets-unavailable';console.warn(error.message);});
   function mount(config,sheets){
@@ -113,7 +124,7 @@
       raf=requestAnimationFrame(sync);if(now-lastUpdate<75||!adapter)return;lastUpdate=now;
       if(nativeFilm&&(nativeFilm.seeking||nativeFilm.readyState<2))return;
       const current=adapter.time(),duration=adapter.duration(),playing=adapter.playing();
-      if(pendingSeek&&(Math.abs(current-pendingSeek.target)<.15||now>=pendingSeek.until))pendingSeek=null;
+      if(pendingSeek&&!nativeSeekPending&&(Math.abs(current-pendingSeek.target)<.15||now>=pendingSeek.until))pendingSeek=null;
       const interval=config.animation;
       if(pendingSeek){
         // Preserve the requested storyboard until the media has reached it.
