@@ -37,7 +37,6 @@
   // This player owns its pause state. The common visibility controller still
   // pauses it outside the viewport or while the shared site menu is open.
   const nativePlayback=nativeAdapter?window.observeVideoPlayback(screen,()=>{if(!userPaused)return nativeAdapter.play();},()=>nativeAdapter.pause()):null;
-  function preload(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Storyboard source image unavailable'));image.src=src;});}
   async function youtubeAdapter(){
     if(!window.YT?.Player)await new Promise((resolve,reject)=>{
       const previous=window.onYouTubeIframeAPIReady;
@@ -51,10 +50,16 @@
       }}});
     });
   }
-  Promise.resolve().then(async()=>{
+  // Build the storyboard layout right away. The sheet images fill in as they
+  // arrive, so a slow connection never leaves the film on its own.
+  Promise.resolve().then(()=>{
     const config=window.StoryboardProjects?.[document.body.dataset.storyboard];if(!config)throw new Error('Unknown storyboard project');
-    const sheets=await Promise.all(config.sheets.map(src=>preload(src)));
-    if(sheets.some(image=>image.naturalWidth!==config.sourceSize[0]||image.naturalHeight!==config.sourceSize[1]))throw new Error('Storyboard source image size does not match the supplied sheets');
+    const sheets=config.sheets.map(src=>{
+      const image=new Image();let retried=false;
+      image.onerror=()=>{if(retried){screen.dataset.comparisonStatus='source-assets-unavailable';console.warn('Storyboard source image unavailable');return;}retried=true;setTimeout(()=>{image.src=src;},1200);};
+      image.src=src;
+      return {get src(){return image.src;},naturalWidth:config.sourceSize[0],naturalHeight:config.sourceSize[1]};
+    });
     mount(config,sheets);
   }).catch(error=>{screen.dataset.comparisonStatus='source-assets-unavailable';console.warn(error.message);});
   function mount(config,sheets){

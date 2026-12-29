@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.900 line:92% position:50% size:92% align:center
+EXR 시퀀스 연결
+
+00:00:00.900 --> 00:00:02.200 line:92% position:50% size:92% align:center
+노드 생성 · 24 → 30fps 설정
+
+00:00:02.200 --> 00:00:03.800 line:92% position:50% size:92% align:center
+Convert 실행
+
+00:00:03.800 --> 00:00:04.600 line:92% position:50% size:92% align:center
+알파 확인
+
+00:00:04.600 --> 00:00:07.500 line:92% position:50% size:92% align:center
+Diffuse · Specular · AO 확인
+
+00:00:07.500 --> 00:00:11.000 line:92% position:50% size:92% align:center
+미리 렌더한 30fps 결과 재생
