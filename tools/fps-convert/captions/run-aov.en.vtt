@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.900 line:92% position:50% size:92% align:center
+Load the EXR sequence
+
+00:00:00.900 --> 00:00:02.200 line:92% position:50% size:92% align:center
+Add the node · set 24 → 30 fps
+
+00:00:02.200 --> 00:00:03.800 line:92% position:50% size:92% align:center
+Run Convert
+
+00:00:03.800 --> 00:00:04.600 line:92% position:50% size:92% align:center
+Check alpha
+
+00:00:04.600 --> 00:00:07.500 line:92% position:50% size:92% align:center
+Check diffuse, specular and AO
+
+00:00:07.500 --> 00:00:11.000 line:92% position:50% size:92% align:center
+Playing the pre-rendered 30 fps result
