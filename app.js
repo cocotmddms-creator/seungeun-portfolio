@@ -14,7 +14,7 @@ const projects=[
  {id:'text',file:'text-final',tools:'Nuke / Photoshop',comparisons:[{before:'text-original',after:'text-final',label:'original'},{before:'text-clean',after:'text-final',label:'cleanup'},{before:'text-clean-no-shadow',after:'text-final',label:'cleanupNoShadow'}]},
  {id:'clocks',file:'clocks-final',tools:'Maya / Arnold / Substance 3D Painter / Nuke / Photoshop',comparisons:[{before:'clocks-original',after:'clocks-final',label:'firstShot'}]},
  {id:'roto',file:'roto-final',tools:'Nuke',comparisons:[{before:'roto-compare-original',after:'roto-compare-final',label:'original',ratio:2/3}]},
- {id:'fx',file:'fx-final-4k',poster:'fx-4k',startPoster:'fx-4k-start',galleryFile:'fx-gallery-4k',galleryPoster:'fx-gallery-4k',galleryStartPoster:'fx-gallery-4k-start',tools:'Unreal Engine / Nuke / Photoshop',comparisons:[{before:'fx-original-native',after:'fx-final-4k',label:'original'}]}
+ {id:'fx',file:'fx-final-4k',poster:'fx-4k',galleryFile:'fx-gallery-4k',galleryPoster:'fx-gallery-4k',tools:'Unreal Engine / Nuke / Photoshop',comparisons:[{before:'fx-original-native',after:'fx-final-4k',label:'original'}]}
 ];
 projects.forEach(project=>{project.galleryFile='home-previews/'+project.id;});
 const gallerySequence=[0,2,4,1,3];
@@ -93,7 +93,7 @@ function syncGalleryPlayback(){
 function updateGallery(){
  const p=projects[selected],video=$('#gallery-video'),file=p.galleryFile||p.file;
  $('#gallery').dataset.project=p.id;
- if(video.dataset.file!==file){video.pause();video.dataset.file=file;video.dataset.startTime=String(finalPlaybackStart(file));video.loop=false;video.poster=poster(p.galleryStartPoster||p.galleryPoster||p.poster||p.id);video.src=playbackAsset(file);video.load();}
+ if(video.dataset.file!==file){video.pause();video.dataset.file=file;video.dataset.startTime=String(finalPlaybackStart(file));video.loop=false;video.poster=poster(p.galleryPoster||p.poster||p.id);video.src=playbackAsset(file);video.load();}
  video.setAttribute('aria-label',t().categories[selected]);$('#gallery-count').textContent=`${selected+1} / ${projects.length}`;
  $('#gallery-pagination').setAttribute('aria-label',t().galleryLabel);
  document.querySelectorAll('[data-project-index]').forEach(button=>{
@@ -168,7 +168,7 @@ function buildDetail(){
  if(detailIndex===2)secondComparison.load('clocks-second-original','clocks-second-final');
  if($('#detail-heading').textContent!==t().categories[detailIndex])$('#detail-heading').textContent=t().categories[detailIndex];$('#detail-summary').textContent=t().descriptions[detailIndex];$('#detail-role').textContent=t().roleValues[detailIndex];$('#detail-period').textContent=t().periodValues[detailIndex];$('#detail-tools').textContent=projects[detailIndex].tools;
  $('#detail-position').textContent=`${detailIndex+1} / ${projects.length}`;
- $('#detail-preview').poster=poster(projects[detailIndex].startPoster||projects[detailIndex].poster||projects[detailIndex].id);$('#detail-preview').src=playbackAsset(projects[detailIndex].file);$('#detail-preview').dataset.startTime=String(finalPlaybackStart(projects[detailIndex].file));$('#detail-preview').loop=finalPlaybackStart(projects[detailIndex].file)===0;
+ $('#detail-preview').poster=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-preview').src=playbackAsset(projects[detailIndex].file);$('#detail-preview').dataset.startTime=String(finalPlaybackStart(projects[detailIndex].file));$('#detail-preview').loop=finalPlaybackStart(projects[detailIndex].file)===0;
  $('#detail-poster').src=poster(projects[detailIndex].poster||projects[detailIndex].id);$('#detail-poster').alt=t().categories[detailIndex];$('#detail-play').setAttribute('aria-label',`${t().categories[detailIndex]} · ${t().fullscreen}`);
  buildProcess();$('#comparison-wipe').value='50';updateWipe();
  window.DetailOverview.enter();
@@ -246,7 +246,7 @@ async function toggleComparison(){
 function openPlayer(file,isReel=false,label=null){
  stopComparison();playerFocus=document.activeElement;enteredFullscreen=false;
  const dialog=$('#fullscreen-player'),v=$('#player-video');$('#player-error').hidden=true;
- v.poster=poster(file==='clocks-second-final'?'clocks-second':file==='roto-splines-v008'?'roto-splines-v008':projects[selected].startPoster||projects[selected].poster||projects[selected].id);v.setAttribute('aria-label',isReel?t().fullReel:label||t().categories[detailIndex]);
+ v.poster=poster(file==='clocks-second-final'?'clocks-second':file==='roto-splines-v008'?'roto-splines-v008':projects[selected].poster||projects[selected].id);v.setAttribute('aria-label',isReel?t().fullReel:label||t().categories[detailIndex]);
  if(!dialog.open)dialog.showModal();document.body.classList.add('player-open');
  syncGalleryPlayback();
  if(dialog.requestFullscreen){dialog.requestFullscreen().then(()=>{enteredFullscreen=true;}).catch(()=>{});}
@@ -334,7 +334,7 @@ document.addEventListener('visibilitychange',syncGalleryPlayback);
 secondComparison=new SyncedComparison('second-comparison',t);
 secondComparison.onPlay=()=>{$('#comparison-before').pause();$('#comparison-after').pause();updateComparisonControls();};
 const initialRoute=readRoute();navigate(initialRoute.view,initialRoute.index,{push:false});updateCopy();
-projects.forEach(p=>{const img=new Image();img.src=poster(p.galleryStartPoster||p.galleryPoster||p.poster||p.id);});
+projects.forEach(p=>{const img=new Image();img.src=poster(p.galleryPoster||p.poster||p.id);});
 
 startOpening();
 
