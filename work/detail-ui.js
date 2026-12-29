@@ -40,7 +40,7 @@
       let link=host.querySelector(`.project-arrow-${side}`);
       if(!link){link=document.createElement('a');link.className=`project-arrow project-arrow-${side}`;link.dataset.noTranslate='';link.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${delta<0?'m20 6-10 10 10 10':'m12 6 10 10-10 10'}"/></svg>`;host.append(link);}
       const base=standalone?'../../':'./';
-      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=57`:`${base}?lang=${language}&v=57#work/${destination}`;
+      link.href=['matte','text','clocks'].includes(destination)?`${base}work/${destination}/?lang=${language}&v=60`:`${base}?lang=${language}&v=60#work/${destination}`;
       const words={ko:['이전 작품','다음 작품'],ja:['前の作品','次の作品'],en:['Previous project','Next project']}[language]||['Previous project','Next project'];
       const label=words[delta<0?0:1];if(link.getAttribute('aria-label')!==label)link.setAttribute('aria-label',label);if(link.title!==label)link.title=label;
     }
@@ -190,7 +190,7 @@
   window.addEventListener('pagehide',stopScroll);
   const entranceTargets=new WeakSet(),entranceVisible=new WeakMap();
   const textSelector='.section-head,.section-heading,.case-copy';
-  const visualSelector='.motion-shell,.comparison-frame,.comparison,.case-images,.pair,.source-grid,.fx-process-grid,.roto-process-pair,.aov-gallery,.layer-stage,.clock-model-frame,.inspect';
+  const visualSelector='.storyboard-comparison,.motion-shell,.comparison-frame,.comparison,.case-images,.pair,.source-grid,.fx-process-grid,.roto-process-pair,.aov-gallery,.layer-stage,.clock-model-frame,.inspect';
   function entranceNodes(stage){
     const text=[...stage.querySelectorAll(textSelector)];
     if(!text.length){const heading=stage.querySelector('h2,h3');if(heading)text.push(heading);}

@@ -1,6 +1,6 @@
 (() => {
   const standalone=document.body.classList.contains('detail-document');
-  const rootURL=()=>{const url=new URL(standalone?'../../':'./',location.href);url.searchParams.set('lang',document.documentElement.lang);return url;};
+  const rootURL=()=>{const url=new URL(standalone?'../../':'./',location.href);url.searchParams.set('lang',document.documentElement.lang);url.searchParams.set('v','60');return url;};
   const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const menu=document.querySelector('#site-menu');
   const toggle=document.querySelector('#site-menu-toggle');

@@ -266,3 +266,9 @@ body.detail-document .technical .inspect img,body.detail-document .thirds img{ba
 
 /* Preserve section dimensions while hiding legacy full-width separator lines. */
 body[data-view=detail] :is(.comparison-section,.breakdown-section,.second-shot-section,.case-step),body.detail-document :is(.detail-stage,.chapter){border-top-color:transparent;border-bottom-color:transparent}
+
+/* Section rules must not reappear when the contents bar becomes sticky.
+   Keep control indicators and the original/final wipe divider intact. */
+html body .detail-contents.detail-toc,
+html body.detail-document :is(.closing,.technical,.tool-workflow>li),
+html body[data-view=detail] .detail-bottom{border-top-color:transparent;border-bottom-color:transparent}
