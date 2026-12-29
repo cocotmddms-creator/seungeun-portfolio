@@ -104,3 +104,5 @@ body header.site-header .language-nav a{color:#aaa}body header.site-header .lang
 
 .tool-category{margin-top:23px}.work-tree:has(details[open]) .compositing-category:not([open]) summary{color:#999}.compositing-category[open]+.tool-category{margin-top:42px}
 .compositing-links a{font:inherit;text-align:left;transition:color 180ms ease}.compositing-links.has-preview a{color:#888}.compositing-links.has-preview a:is(:hover,:focus-visible){color:#fff}
+
+.storyboard-category{margin-top:23px}.work-tree:has(details[open]) .future-category+.storyboard-category{margin-top:23px}.work-hover-title{display:grid;place-items:center;width:100%;height:100%;padding:24px;background:#000;font-size:30px;line-height:1.2;letter-spacing:-.7px;color:#fff;text-align:center}.work-hover-preview [hidden]{display:none}

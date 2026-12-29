@@ -46,7 +46,7 @@
   window.addEventListener('scroll',scheduleScroll,{passive:true});window.addEventListener('resize',scheduleScroll);
   new MutationObserver(scheduleScroll).observe(document.body,{attributes:true,attributeFilter:['data-view']});
   updateScroll();
-  const scrollToWork=()=>{if(location.hash==='#work'){if(new URLSearchParams(location.search).get('category')==='nuke-tools')document.querySelector('#nuke-tools-category').open=true;requestAnimationFrame(()=>document.querySelector('#home-work').scrollIntoView({behavior:'instant',block:'start'}));}};
+  const scrollToWork=()=>{if(location.hash==='#work'){const category=new URLSearchParams(location.search).get('category');if(category==='nuke-tools')document.querySelector('#nuke-tools-category').open=true;if(category==='storyboard')document.querySelector('#storyboard-category').open=true;requestAnimationFrame(()=>document.querySelector('#home-work').scrollIntoView({behavior:'instant',block:'start'}));}};
   window.addEventListener('hashchange',scrollToWork);scrollToWork();
 
   // Each visit to the home hero advances to Work after five seconds.
@@ -88,7 +88,7 @@
   // A spring-following preview for the five Work links, using our own project images.
   let links=null;
   const preview=document.createElement('div');preview.className='work-hover-preview';preview.setAttribute('aria-hidden','true');
-  const image=document.createElement('img');image.alt='';preview.append(image);document.body.append(preview);
+  const image=document.createElement('img');image.alt='';const previewTitle=document.createElement('span');previewTitle.className='work-hover-title';preview.append(image,previewTitle);document.body.append(preview);
   const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
   let active=null,animation=0,lastTime=0,x=0,y=0,targetX=0,targetY=0,vx=0,vy=0,angle=0,linkEdge=0;
   const bounds=(px,py)=>{
@@ -112,11 +112,11 @@
     const first=!active;active=link;links=link.closest('.compositing-links');
     linkEdge=Math.max(...[...links.children].map(node=>node.getBoundingClientRect().right));
     const project=projects[Number(link.dataset.homeProject)];
-    image.src=link.dataset.preview||poster(project.poster||project.id);
+    image.hidden=Boolean(link.dataset.previewTitle);previewTitle.hidden=!image.hidden;previewTitle.textContent=link.dataset.previewTitle||'';if(!image.hidden)image.src=link.dataset.preview||poster(project.poster||project.id);
     follow(px,py,first);preview.classList.add('is-active');links.classList.add('has-preview');
   };
   const hide=()=>{active=null;preview.classList.remove('is-active');links?.classList.remove('has-preview');cancelAnimationFrame(animation);animation=0;};
-  document.querySelectorAll('[data-home-project],[data-home-tool]').forEach(link=>{
+  document.querySelectorAll('[data-home-project],[data-home-tool],[data-home-storyboard]').forEach(link=>{
     link.addEventListener('pointerenter',event=>{if(finePointer.matches&&event.pointerType!=='touch')show(link,event.clientX,event.clientY);});
     link.addEventListener('pointermove',event=>{if(active===link)follow(event.clientX,event.clientY);});
     link.addEventListener('pointerleave',hide);

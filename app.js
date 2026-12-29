@@ -174,7 +174,7 @@ function buildDetail(){
  window.DetailOverview.enter();
 }
 function updateCopy(){
- document.querySelectorAll('[data-home-tool]').forEach(link=>{const url=new URL(link.getAttribute('href'),location.href);url.searchParams.set('lang',language);link.href=url.href;});
+ document.querySelectorAll('[data-home-tool],[data-home-storyboard]').forEach(link=>{const url=new URL(link.getAttribute('href'),location.href);url.searchParams.set('lang',language);link.href=url.href;});
  document.querySelectorAll('[data-home-project]').forEach(link=>{link.textContent=t().categories[Number(link.dataset.homeProject)];});
  document.documentElement.lang=language;
  document.title=`SEUNGEUN KIM — ${currentView==='detail'?t().categories[detailIndex]:'Compositing Portfolio'}`;
